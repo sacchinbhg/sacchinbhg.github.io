@@ -21,3 +21,11 @@ for (const host of document.querySelectorAll('[data-clip]')) {
   host.addEventListener('focusout', stop);
   host.addEventListener('click', (e) => { if (e.pointerType !== 'mouse') (v.paused ? play : stop)(); });
 }
+
+// Charts grow in once when they scroll into view. Without JS, or with reduced motion, they render at full size.
+if (!reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }, { threshold: 0.35 });
+  for (const el of document.querySelectorAll('.curve-wrap, .race')) { el.classList.add('grow'); io.observe(el); }
+}

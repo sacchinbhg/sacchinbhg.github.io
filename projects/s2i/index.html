@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="s2i.css?v=4">
-<script type="module" src="s2i.js?v=4"></script>
+<link rel="stylesheet" href="s2i.css?v=5">
+<script type="module" src="s2i.js?v=5"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,13 +38,21 @@
 
   <section class="hero" aria-labelledby="title">
     <div class="hero__word">
+      <svg class="hero__art" viewBox="0 0 440 400" aria-hidden="true">
+        <path d="M440 0V230A230 230 0 0 1 210 0Z" fill="#1f4f9c"/>
+        <rect x="318" y="150" width="26" height="250" fill="#141414"/>
+        <circle cx="190" cy="236" r="134" fill="#d4301f"/>
+        <rect x="162" y="208" width="56" height="56" fill="#f1ece1"/>
+        <rect x="176" y="222" width="28" height="28" fill="#141414"/>
+        <path d="M0 400H150L0 250Z" fill="#f0bd1c"/>
+        <rect x="0" y="392" width="440" height="8" fill="#141414"/>
+      </svg>
       <p class="hero__kicker">Model-based reinforcement learning for robot assembly</p>
       <h1 id="title"><span class="hero__name">SelfMimic</span><span class="hero__sub">The robot practises assembly in its own imagination.</span></h1>
     </div>
     <p class="hero__lead">SelfMimic learns the physics of the task from its own experience. Then it rehearses thousands of futures inside that learned model, and follows the exact gradient of success through every one of them. No demonstrations. No teacher. Only the robot and what it imagines.</p>
 
     <div class="hero__stage">
-      <span class="shape shape--circle" aria-hidden="true"></span>
       <span class="shape shape--square" aria-hidden="true"></span>
       <figure class="frame frame--wide hero__film" data-clip data-autoplay>
         <video src="media/nist_gear_747.mp4" poster="img/nist-747.jpg" muted loop playsinline preload="metadata" aria-label="The Franka arm picks the gear off the NIST board, carries it to the shaft and seats it"></video>
@@ -184,7 +192,7 @@
       </figure>
       <div class="thread__data">
         <p class="thread__num">95.7<span>%</span></p>
-        <p class="thread__text">Nut threading on the NIST board. Pick up the nut, place it on an M16 bolt and drive it four full turns. 1,024 held-out starts. Trained with PPO in the same simulation stack.</p>
+        <p class="thread__text">Nut threading on the NIST board. Pick up the nut, place it on an M16 bolt and drive it four full turns. 1,024 held-out starts.</p>
       </div>
     </div>
   </section>
