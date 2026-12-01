@@ -50,7 +50,7 @@ main, .foot { max-width: calc(var(--max) + 2 * var(--gut)); margin: 0 auto; padd
 .hero__sub { grid-column: 1 / 8; margin-top: 28px; font: 500 clamp(28px, 3.2vw, 48px)/1.04 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
 .hero__lead { grid-column: 1 / 5; grid-row: 2; align-self: end; max-width: 38ch; color: var(--ink-2); font-size: 18px; }
 .hero__stage { grid-column: 5 / -1; grid-row: 2; position: relative; margin-top: 48px; padding: 0 0 0 56px; }
-.frame--wide { aspect-ratio: 20 / 9; }
+.frame--wide { aspect-ratio: 16 / 9; }
 
 /* hero facts */
 .facts { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr 1fr; margin-top: 40px; }
