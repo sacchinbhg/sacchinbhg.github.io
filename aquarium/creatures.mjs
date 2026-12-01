@@ -207,6 +207,6 @@ export function makeHabitat(random){
 
 export function disposeTree(root){
   const geometries=new Set(),materials=new Set(),textures=new Set();
-  root.traverse(object=>{if(object.geometry&&object.geometry!==sphere)geometries.add(object.geometry);if(object.material){for(const mat of Array.isArray(object.material)?object.material:[object.material])if(![white,black,lightEye].includes(mat))materials.add(mat);}});
+  root.traverse(object=>{if(object.isInstancedMesh)object.dispose();if(object.geometry&&object.geometry!==sphere)geometries.add(object.geometry);if(object.material){for(const mat of Array.isArray(object.material)?object.material:[object.material])if(![white,black,lightEye].includes(mat))materials.add(mat);}});
   for(const mat of materials){if(mat.map)textures.add(mat.map);mat.dispose();}for(const tex of textures)tex.dispose();for(const geometry of geometries)geometry.dispose();
 }

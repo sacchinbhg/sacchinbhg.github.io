@@ -10,9 +10,10 @@ Serve this folder with any static HTTP server, then open index.html. For example
 
 ## Pages and entry points
 
-- index.html is Small infinities: a minimal interactive ASCII aquarium with the name, Sangam poetry & art, and About navigation.
+- index.html is Small infinities, a collection of eleven interactive ASCII worlds with Sangam poetry & art and About navigation.
 - landing.css supplies the quiet dark layout and shared typography for Home, About, and Sangam poetry.
-- landing.mjs loads the Three.js ASCII aquarium and preserves legacy section redirects.
+- landing.mjs loads the homepage and handles legacy section redirects.
+- worlds/ contains the theme catalog, shuffle logic, shared playback controls and ten illustrated Three.js scenes.
 - aquarium/ contains the full-page Three.js aquarium, original mesh creatures, GPU ASCII pass, and the centered identity layout. See aquarium/README.md for its architecture and controls.
 - ascii-world.mjs and ascii-world.css retain the earlier surface-sampled aquarium for legacy work; the homepage no longer loads them.
 - models/aquarium-catalog.mjs supplies 44 aquatic creature models from ocean.mjs, wildlife.mjs, and reef-fish.mjs, plus eight rooted habitat models from reef-habitat.mjs. It assigns creature motion profiles and size limits.
@@ -32,11 +33,13 @@ Serve this folder with any static HTTP server, then open index.html. For example
 
 ## Homepage behavior
 
-Small infinities fills the entire viewport with a colourful Three.js scene rendered entirely as ASCII. Original mesh fish, a sea turtle, a manta ray, jellyfish, kelp, coral, particles, and moving light on the seabed create a shared underwater space. The scene contains 18 creatures on desktop and 12 in a vertically staggered phone composition. The name and Sangam / About links sit in the middle, with a soft falloff in the artwork behind the text to keep them readable. There is no solid-rendering switch or framed canvas.
+Each visit opens one of eleven full-screen ASCII worlds. The homepage and its **New world** button draw from the same shuffled collection. The tab remembers which worlds it has shown until all eleven have appeared, then starts another cycle. Each scene has a portrait composition and keeps the central name and navigation readable.
 
-The GPU ASCII pass samples a WebGL render target and a cached character atlas. It does not read pixels back to JavaScript or create per-character DOM nodes. Three.js r186 is already pinned locally in vendor/three. The scene runs a fixed 60Hz steering simulation and paints at up to 30fps; device pixel ratio is capped at 1.5. Visible creatures seek independent, changing destinations through depth. Hidden phone-only creatures do not influence their motion.
+The worlds share a GPU ASCII pass, a cached character atlas and the local Three.js renderer. The artwork paints at up to 30 frames per second and caps the device pixel ratio at 1.5. The aquarium runs its own 60 Hz steering simulation for 18 creatures on desktop and 12 on phones.
 
-Drag or use arrow keys to look around; Home resets the camera. Pause freezes creatures, lighting, particles, and plants. Reshuffle changes the arrangement and colours. Reduced-motion visitors start with a still scene and can explicitly resume it. Hidden tabs suspend rendering and the animation clock. The homepage keeps normal navigation usable if WebGL or JavaScript is unavailable. Direct previews support `?seed=82&paused=1` for a repeatable still.
+Drag or use arrow keys to look around. Home resets the camera. Pause freezes the scene, and switching worlds preserves the pause setting. Reduced motion starts paused. Hidden tabs suspend rendering and the animation clock.
+
+Use `?theme=mars` or `?theme=dinosaurs` to open a particular world. Other theme IDs are `aquarium`, `moon`, `antarctica`, `dunes`, `mushrooms`, `balloons`, `saturn`, `city` and `marsh`. Pinned previews offer **Reshuffle** to generate a new seed for that world. Add `&seed=82&paused=1` for a repeatable still. The original `?seed=82&paused=1` link still opens the aquarium.
 
 The full-page background and central identity take layout inspiration from [Andrew Hunter's portfolio](https://andrewhunter.lol/). The earlier character-art references were Mukund Kapoor's [ASCII Chrome Theme](https://github.com/Mukundkapoor26/ascii-chrome-theme) and [Devault's ASCII generator](https://devault-ascii.pages.dev/ascii-generator/). The mesh artwork, ASCII shader, and aquarium composition are original. No artwork or source code from these references was copied.
 

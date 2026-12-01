@@ -12,10 +12,11 @@ function redirectLegacy() {
 }
 window.addEventListener('hashchange', redirectLegacy);
 if (!redirectLegacy()) {
-  import('./aquarium/aquarium.mjs?v=1').catch(error => {
+  import('./worlds/homepage.mjs').then(module => module.startHomepage()).catch(error => {
     console.error('The ASCII canvas could not start:', error);
     document.getElementById('loading').hidden = true;
     document.getElementById('fallback').hidden = false;
+    document.getElementById('aquarium').dataset.state = 'fallback';
     document.querySelector('.study-controls').hidden = true;
     document.getElementById('study-hint').textContent = 'Reload to try the artwork again.';
   });
