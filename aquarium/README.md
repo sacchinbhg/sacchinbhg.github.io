@@ -1,6 +1,6 @@
 # Full-page Three.js ASCII aquarium
 
-This is the homepage artwork, loaded by `/index.html` through `landing.mjs`. The earlier `/experiments/three-aquarium/index.html` preview address redirects to the homepage.
+The aquarium is one of the eleven homepage worlds. Open `/index.html?theme=aquarium` to visit it directly. Both `/aquarium/` and the earlier `/experiments/three-aquarium/index.html` preview open this pinned view.
 
 The scene uses the project's pinned Three.js r186 modules, original triangle-mesh fish, a turtle, a ray, translucent jellyfish, plants, coral, floating particles, and a procedural caustic seabed. The existing seeded steering simulation supplies independent swimming destinations. The ASCII pass samples a WebGL render target and a cached glyph atlas entirely on the GPU; it does not read framebuffer pixels back to JavaScript or create a DOM element per character.
 

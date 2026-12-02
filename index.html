@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050b0e">
-  <meta name="description" content="An original colourful ASCII aquarium by Sacchin Sundar. Fish, a sea turtle, drifting jellyfish, and a swaying reef fill the screen.">
+  <meta name="description" content="Eleven moving ASCII worlds by Sacchin Sundar. Explore a coral reef, the surface of Mars, a dinosaur valley and more.">
   <title>Sacchin Sundar — Small infinities</title>
   <meta property="og:title" content="Sacchin Sundar — Small infinities">
-  <meta property="og:description" content="An original colourful ASCII aquarium. Fish, a sea turtle, jellyfish, and a planted reef fill the screen.">
+  <meta property="og:description" content="Small infinities is a collection of eleven interactive ASCII worlds by Sacchin Sundar.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sacchinbhg.github.io/">
   <meta name="twitter:card" content="summary">
@@ -17,16 +17,16 @@
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="landing.css">
   <link rel="stylesheet" href="aquarium/style.css?v=1">
-  <script type="module" src="landing.mjs?v=12"></script>
+  <script type="module" src="landing.mjs?v=13"></script>
 </head>
 <body>
-  <a class="skip-link" href="#aquarium">Skip to the aquarium</a>
+  <a class="skip-link" href="#aquarium">Skip to the artwork</a>
   <div class="study-shell">
-    <main class="study-stage" id="aquarium" tabindex="0" aria-label="An original ASCII aquarium. Drag or use arrow keys to look around; Home resets the view." aria-describedby="study-hint">
+    <main class="study-stage" id="aquarium" tabindex="0" aria-label="Interactive ASCII artwork" aria-describedby="study-hint">
       <canvas id="study-canvas" aria-hidden="true"></canvas>
-      <p class="loading" id="loading">A little deeper.</p>
-      <div class="fallback" id="fallback" hidden><p>The aquarium could not start. Please reload or try another browser.</p><a href="index.html">Reload the aquarium</a></div>
-      <noscript><style>.loading,.study-controls { display: none; }</style><div class="fallback"><p>Enable JavaScript to explore the aquarium. You can still visit Sangam poetry &amp; art or About.</p></div></noscript>
+      <p class="loading" id="loading">Loading artwork…</p>
+      <div class="fallback" id="fallback" hidden><p>The artwork could not start. Please reload or try another browser.</p><a href="">Reload the artwork</a></div>
+      <noscript><style>.loading,.study-controls,#study-hint { display: none; }</style><div class="fallback"><p>Enable JavaScript to explore the artwork. You can still visit Sangam poetry &amp; art or About.</p></div></noscript>
     </main>
     <header class="study-profile" id="study-profile">
       <h1>Sacchin Sundar</h1>
@@ -36,11 +36,11 @@
       </nav>
     </header>
     <footer class="study-footer">
-      <p class="study-caption">Small infinities</p>
+      <p class="study-caption" id="study-caption">Small infinities</p>
       <p id="study-hint">Drag to look around</p>
-      <div class="study-controls" aria-label="Aquarium controls">
+      <div class="study-controls" role="group" aria-label="Artwork controls">
         <button id="motion" type="button">Pause</button>
-        <button id="new-scene" type="button">Reshuffle</button>
+        <button id="new-scene" type="button">New world</button>
       </div>
     </footer>
     <p class="sr-only" role="status" aria-live="polite" id="study-status"></p>
