@@ -10,27 +10,142 @@
   <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="landing.css?v=3">
+  <link rel="stylesheet" href="beliefs.css?v=2">
   <script type="module" src="places.mjs"></script>
+  <script defer src="beliefs.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="about-shell">
-    <header class="about-nav"><a href="index.html">Home</a><nav aria-label="Main navigation"><a href="mailto:sacchin@umich.edu">Email</a></nav></header>
-    <main class="about-content" id="main">
-      <video class="about-portrait" src="images/SacchinSundar.mp4" poster="images/portrait-poster.jpg" width="250" height="330" autoplay muted loop playsinline aria-label="A portrait of Sacchin Sundar in New York that forms out of noise."></video>
-      <div class="about-copy">
-        <h1>A little about me.</h1>
-        <p>I’m Sacchin, a robotics researcher and generative artist.</p>
-        <p class="places"><span class="places__static">I’ve lived in Delhi, Chennai and Ann Arbor. Currently in the Bay Area.</span><span class="lead-cycle" aria-hidden="true"><span class="lead is-on" data-lead="lived">I’ve lived in</span><span class="lead" data-lead="now">Currently in</span></span><span class="place-cycle" aria-hidden="true">
-            <span class="place" data-place="delhi" data-lead="lived"><span class="place__name">Delhi</span><svg class="place__mark" viewBox="0 0 48 48"><path pathLength="1" d="M6 44H42M10 44V14H38V44M17 44V27A7 7 0 0 1 31 27V44M8 14H40M12 14V10H36V14M20 10Q24 5 28 10M24 7V4"/></svg><span class="place__native" lang="hi">दिल्ली</span></span>
-            <span class="place" data-place="chennai" data-lead="lived"><span class="place__name">Chennai</span><svg class="place__mark" viewBox="0 0 48 48"><path pathLength="1" d="M7 44H41M10 44L12 36H36L38 44M13 36L15 29H33L35 36M16 29L18 22H30L32 29M19 22L20 16H28L29 22M19 16Q24 10 29 16M21 12V9M24 11V7M27 12V9M22 44V39H26V44"/></svg><span class="place__native" lang="ta">சென்னை</span></span>
-            <span class="place" data-place="ann-arbor" data-lead="lived"><span class="place__name">Ann Arbor</span><svg class="place__mark" viewBox="0 0 48 48"><path pathLength="1" d="M24 3L39 12V30L24 39L9 30V12ZM24 21L24 3M24 21L9 30M24 21L39 30M24 39V44M15 44H33"/></svg><span class="place__native">A²</span></span>
-            <span class="place" data-place="bay-area" data-lead="now"><span class="place__name">the Bay Area</span><svg class="place__mark" viewBox="0 0 48 48"><path pathLength="1" d="M3 33H45M3 29Q10 24 14 9Q24 30 34 9Q38 24 45 29M14 42V7M34 42V7M12 13H16M12 21H16M32 13H36M32 21H36M19 20V33M24 23V33M29 20V33M3 42H45"/></svg></span>
-          </span></p>
-        <p>I build learning systems for physical robots. Currently, I’m a Member of Technical Staff at a stealth startup. I completed my master’s at the University of Michigan, working on underwater perception and SLAM.</p>
-        <p>Away from robots, I make art rooted in Tamil landscapes, temple murals, and the places I call home.</p>
-        <nav class="about-socials" aria-label="Find me elsewhere"><a id="scholar" href="https://scholar.google.com/citations?user=UW1Hsd8AAAAJ&amp;hl=en">Google Scholar</a><a href="https://x.com/sacchin_robots" rel="me">Twitter / X</a><a href="https://github.com/sacchinbhg">GitHub</a><a href="https://www.linkedin.com/in/sacchin-ganesh-sundar/">LinkedIn</a><a href="https://substack.com/@latentgaussian">Writing</a></nav>
+    <header class="about-nav"><a href="index.html">Home</a><nav aria-label="Main navigation"><a href="#beliefs">My Beliefs</a><a href="mailto:sacchin@umich.edu">Email</a></nav></header>
+    <main id="main">
+      <div class="about-content">
+        <video class="about-portrait" src="images/SacchinSundar.mp4" poster="images/portrait-poster.jpg" width="250" height="330" autoplay muted loop playsinline aria-label="A portrait of Sacchin Sundar in New York that forms out of noise."></video>
+        <div class="about-copy">
+          <h1>A little about me.</h1>
+          <p>I’m Sacchin, a robotics researcher and generative artist.</p>
+          <p class="places"><span class="places__static">I’ve lived in Delhi, Chennai and Ann Arbor. Currently in the Bay Area.</span><span class="lead-cycle" aria-hidden="true"><span class="lead is-on" data-lead="lived">I’ve lived in</span><span class="lead" data-lead="now">Currently in</span></span><span class="place-cycle" aria-hidden="true">
+              <span class="place" data-place="delhi" data-lead="lived"><span class="place__name">Delhi</span><svg class="place__mark" viewBox="0 0 48 48"><path pathLength="1" d="M6 44H42M10 44V14H38V44M17 44V27A7 7 0 0 1 31 27V44M8 14H40M12 14V10H36V14M20 10Q24 5 28 10M24 7V4"/></svg><span class="place__native" lang="hi">दिल्ली</span></span>
+              <span class="place" data-place="chennai" data-lead="lived"><span class="place__name">Chennai</span><svg class="place__mark" viewBox="0 0 48 48"><path pathLength="1" d="M7 44H41M10 44L12 36H36L38 44M13 36L15 29H33L35 36M16 29L18 22H30L32 29M19 22L20 16H28L29 22M19 16Q24 10 29 16M21 12V9M24 11V7M27 12V9M22 44V39H26V44"/></svg><span class="place__native" lang="ta">சென்னை</span></span>
+              <span class="place" data-place="ann-arbor" data-lead="lived"><span class="place__name">Ann Arbor</span><svg class="place__mark" viewBox="0 0 48 48"><path pathLength="1" d="M24 3L39 12V30L24 39L9 30V12ZM24 21L24 3M24 21L9 30M24 21L39 30M24 39V44M15 44H33"/></svg><span class="place__native">A²</span></span>
+              <span class="place" data-place="bay-area" data-lead="now"><span class="place__name">the Bay Area</span><svg class="place__mark" viewBox="0 0 48 48"><path pathLength="1" d="M3 33H45M3 29Q10 24 14 9Q24 30 34 9Q38 24 45 29M14 42V7M34 42V7M12 13H16M12 21H16M32 13H36M32 21H36M19 20V33M24 23V33M29 20V33M3 42H45"/></svg></span>
+            </span></p>
+          <p>I build learning systems for physical robots. Currently, I’m a Member of Technical Staff at a stealth startup. I completed my master’s at the University of Michigan, working on underwater perception and SLAM.</p>
+          <p>Away from robots, I make art rooted in Tamil landscapes, temple murals, and the places I call home.</p>
+          <nav class="about-socials" aria-label="Find me elsewhere"><a id="scholar" href="https://scholar.google.com/citations?user=UW1Hsd8AAAAJ&amp;hl=en">Google Scholar</a><a href="https://x.com/sacchin_robots" rel="me">Twitter / X</a><a href="https://github.com/sacchinbhg">GitHub</a><a href="https://www.linkedin.com/in/sacchin-ganesh-sundar/">LinkedIn</a><a href="https://substack.com/@latentgaussian">Writing</a></nav>
+        </div>
       </div>
+      <section class="beliefs" id="beliefs" aria-labelledby="beliefs-title" tabindex="-1">
+        <header class="beliefs-head">
+          <h2 id="beliefs-title">My Beliefs <em>(So Far)</em></h2>
+          <div class="beliefs-controls" hidden>
+            <button type="button" data-step="-1" aria-label="Previous belief"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M30 10H2m9-8-9 8 9 8"/></svg></button>
+            <span class="beliefs-count" aria-hidden="true"></span>
+            <button type="button" data-step="1" aria-label="Next belief"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M2 10h28m-9-8 9 8-9 8"/></svg></button>
+          </div>
+        </header>
+        <nav class="beliefs-track" aria-label="Beliefs in order" hidden></nav>
+        <p class="sr-only" role="status"></p>
+
+        <article class="belief" data-topic="Seeing">
+          <div class="belief-thought">
+            <h3>Hyundai &amp; Ati Motors <span>2021–2022</span></h3>
+            <p class="belief-old"><span class="sr-only">I used to believe </span><s>If a robot can see the world, it can understand it.</s></p>
+            <p class="belief-new">Seeing is only the beginning.</p>
+          </div>
+          <figure>
+            <video muted loop playsinline preload="none" poster="images/beliefs/factory.webp" src="images/beliefs/factory.mp4" aria-label="A mobile robot scans a factory aisle as it moves between shelves."></video>
+            <figcaption><span>A robot finding its way through a factory.</span></figcaption>
+          </figure>
+          <div class="belief-story">
+            <p>At Hyundai, I taught a model to spot welding defects on car roofs. At Ati Motors, I helped a lost robot figure out where it was in a factory. I was quite convinced that if we could solve perception, much of robotics would follow. It took building a few robots myself to appreciate just how optimistic that was.</p>
+            <button class="belief-next" type="button" data-step="1" hidden>Once a robot knows where it is, what should it do?</button>
+          </div>
+        </article>
+
+        <article class="belief" data-topic="Acting">
+          <div class="belief-thought">
+            <h3>Dreadnought Robotics &amp; Undergraduate Thesis <span>2022–2024</span></h3>
+            <p class="belief-old"><span class="sr-only">I used to believe </span><s>Given a sufficiently good model of the world, we can engineer the right behavior.</s></p>
+            <p class="belief-new">Perhaps robots can learn some of this themselves.</p>
+          </div>
+          <figure>
+            <video muted loop playsinline preload="none" poster="images/beliefs/calypso.webp" src="images/beliefs/calypso.mp4" aria-label="Calypso turns slowly, revealing its frame and eight thrusters."></video>
+            <figcaption><span><a href="https://github.com/sacchinbhg/calypso-sim">Calypso</a>, our autonomous underwater vehicle.</span></figcaption>
+          </figure>
+          <div class="belief-story">
+            <p>At first, I thought we could work out what the robot should do in advance. At Dreadnought Robotics, we built an autonomous underwater vehicle and spent an extraordinary amount of time anticipating everything that could go wrong. The ocean, unfortunately, was considerably more creative than we were.</p>
+            <p>I became fascinated by reinforcement learning and wrote my bachelor’s thesis on learning to optimize pose graphs. I was beginning to wonder how much of robotics we really needed to engineer by hand.</p>
+            <button class="belief-next" type="button" data-step="1" hidden>How much could we leave to the data?</button>
+          </div>
+        </article>
+
+        <article class="belief" data-topic="Learning">
+          <div class="belief-thought">
+            <h3>University of Michigan <span>2024–2026</span></h3>
+            <p class="belief-old"><span class="sr-only">I used to believe </span><s>Given enough data, we can learn our way out of most engineering problems.</s></p>
+            <p class="belief-new">Knowing something about the world still helps tremendously.</p>
+          </div>
+          <figure>
+            <video muted loop playsinline preload="none" poster="images/beliefs/stereo.jpg" src="images/beliefs/stereo.mp4" aria-label="A moving split view of an underwater boiler and the corresponding stereo disparity map."></video>
+            <figcaption><span>Underwater footage and contrast-enhanced disparity. Adapted from <a href="https://umfieldrobotics.github.io/SurfSLAM/">SurfSLAM</a>, Bagoren, Isaacson et al. <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></span></figcaption>
+          </figure>
+          <div class="belief-story">
+            <p>Once I’d seen what a robot could learn, I was quite happy to leave more and more to the data. Then I got to Michigan and found myself back underwater, working on perception again.</p>
+            <p>Understanding how light attenuates and scatters underwater helped us teach stereo networks to see depth where they’d previously failed quite spectacularly. I came away with a much greater appreciation for inductive biases, simulation, and the ideas roboticists had spent decades developing before deep learning came along.</p>
+            <button class="belief-next" type="button" data-step="1" hidden>What happens when the robot leaves training behind?</button>
+          </div>
+        </article>
+
+        <article class="belief" data-topic="Adapting">
+          <div class="belief-thought">
+            <h3>Robot Learning &amp; Manipulation <span>2026</span></h3>
+            <p class="belief-old"><span class="sr-only">I used to believe </span><s>A sufficiently capable pretrained policy should generalize to the real world.</s></p>
+            <p class="belief-new">A sufficiently capable policy should know how to get better in it.</p>
+          </div>
+          <figure>
+            <video muted loop playsinline preload="none" poster="images/beliefs/adapt.webp" src="images/beliefs/adapt.mp4" aria-label="A robot arm misses a gear, adjusts its grasp, then picks it up and seats it on a shaft."></video>
+            <figcaption><span>The second grasp is a little to the left.</span></figcaption>
+          </figure>
+          <div class="belief-story">
+            <p>Even with the right physics and plenty of training, a robot will sometimes miss a grasp. I’ve watched one very diligently complete the rest of the assembly procedure with absolutely nothing in its hand.</p>
+            <p>There’s something peculiar about machines that can learn from thousands of hours of human experience and yet learn so little from the last ten seconds of their own. That’s what drew me to online policy refinement.</p>
+            <button class="belief-next" type="button" data-step="1" hidden>Does the robot have to try every grasp for real?</button>
+          </div>
+        </article>
+
+        <article class="belief" data-topic="Imagining">
+          <div class="belief-thought">
+            <h3>World Models &amp; Reinforcement Learning <span>Present</span></h3>
+            <p class="belief-old"><span class="sr-only">I used to believe </span><s>Experience is the best teacher.</s></p>
+            <p class="belief-new">Perhaps imagined experience can be just as useful.</p>
+          </div>
+          <figure>
+            <video muted loop playsinline preload="none" poster="images/beliefs/imagine.webp" src="images/beliefs/imagine.mp4" aria-label="Translucent arms rehearse different paths for the same gear. The solid arm follows one path to the shaft."></video>
+            <figcaption><span>Several possible futures for one grasp.</span></figcaption>
+          </figure>
+          <div class="belief-story">
+            <p>The trouble with learning from the next thousand grasps is that physical experience is expensive, slow, and occasionally involves breaking things.</p>
+            <p>I’m interested in whether a robot can learn a model of its surroundings, try out different courses of action in it, and come back to the physical world to test its assumptions. Ideally, every interaction should make both its understanding of the world and its ability to act in it a little better.</p>
+            <button class="belief-next" type="button" data-step="1" hidden>What would a year of that look like?</button>
+          </div>
+        </article>
+
+        <article class="belief" data-topic="Today">
+          <div class="belief-thought">
+            <h3>What I believe today</h3>
+            <p class="belief-new">The most interesting robots will be the ones that continue to learn after we finish building them.</p>
+          </div>
+          <figure>
+            <video muted loop playsinline preload="none" poster="images/beliefs/circus.webp" src="images/beliefs/circus.mp4" aria-label="A top-hatted humanoid in a red tailcoat pedals a unicycle back and forth, juggling five colorful balls under the circus lights."></video>
+            <figcaption><span>I’m still wondering where it got the hat.</span></figcaption>
+          </figure>
+          <div class="belief-story">
+            <p>Suppose I send two identical humanoids away for a year, one to a factory and the other to a circus. I’d be rather disappointed if they came back knowing the same things. I’d be delighted if one of them rode back in like this.</p>
+            <p class="belief-coda"><em>I reserve the right to strike this one out too.</em></p>
+          </div>
+        </article>
+      </section>
     </main>
     <footer class="about-footer"><span>A little of Madurai, wherever I am.</span><a href="sangam.html">Sangam poetry &amp; art</a></footer>
   </div>

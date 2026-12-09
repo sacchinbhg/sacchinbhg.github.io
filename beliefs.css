@@ -1,0 +1,240 @@
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/cormorant-garamond-italic-latin.woff2) format('woff2');
+}
+
+.about-content { margin-block: clamp(32px, 8vh, 100px) clamp(68px, 12vh, 136px); }
+.about-footer { margin-top: 48px; }
+.beliefs {
+  position: relative;
+  --rule: #414139;
+  --pencil: #f37a68;
+  border-top: 1px solid var(--rule);
+  padding-top: 38px;
+  scroll-margin-top: 24px;
+}
+.beliefs:focus { outline: none; }
+/* Even the shortest chapter leaves space for the timeline to stay put. */
+@media screen and (min-width: 701px) {
+  .beliefs.is-ready { min-height: calc(100svh - 145px); }
+}
+.beliefs-head, .beliefs-controls, .belief figcaption, .belief-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.beliefs h2 { margin: 0; font: 500 46px/1.08 var(--serif); letter-spacing: -.035em; }
+.beliefs h2 em { color: var(--accent); }
+.beliefs-controls { gap: 8px; }
+.beliefs-controls button { width: 46px; height: 46px; display: grid; place-items: center; }
+.beliefs-controls button[aria-disabled="true"] { color: #686860; cursor: default; transform: none; }
+.beliefs-controls svg, .belief-next svg {
+  width: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.beliefs-count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.beliefs-track {
+  display: flex;
+  margin: 28px 0 38px;
+  position: relative;
+  isolation: isolate;
+}
+.beliefs-track::before, .beliefs-track::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  height: 1px;
+  background: var(--rule);
+  z-index: -1;
+}
+.beliefs-track::after {
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+  transition: transform .58s cubic-bezier(.45,0,.22,1);
+}
+.beliefs-track button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 26px 0 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.beliefs-track button::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 7px;
+  border: 1px solid #8b887d;
+  border-radius: 50%;
+  background: var(--ground);
+}
+.beliefs-track .passed::before, .beliefs-track [aria-current]::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.beliefs-track [aria-current] { color: var(--accent); font-weight: 600; }
+.belief-cursor {
+  position: absolute;
+  inset: 5px auto auto 0;
+  width: calc(100% / 6);
+  pointer-events: none;
+  transition: transform .58s cubic-bezier(.45,0,.22,1);
+}
+.belief-cursor::before {
+  content: "";
+  display: block;
+  width: 17px;
+  height: 17px;
+  margin: auto;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+}
+.belief {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 52fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 5vw, 60px);
+  align-items: start;
+  margin-top: 40px;
+}
+.belief + .belief { margin-top: 64px; }
+.beliefs.is-ready .belief { margin-top: 0; }
+.belief.departing, .belief-flight {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  overflow-anchor: none;
+}
+.beliefs .belief-flight {
+  z-index: 2;
+  top: 0;
+  margin: 0;
+  height: 0;
+}
+.belief-flight span {
+  position: absolute;
+  left: 0;
+  top: -.5em;
+  font: 500 1em/1 var(--serif);
+  letter-spacing: -.022em;
+  white-space: nowrap;
+  transform-origin: left center;
+  text-shadow: 0 1px 3px var(--ground), 0 0 8px var(--ground);
+}
+.belief-thought, .belief-story { grid-column: 2; }
+.belief-thought { grid-row: 1; }
+.belief-story { grid-row: 2; margin-top: 22px; font-size: 15px; line-height: 1.72; text-wrap: pretty; }
+.belief-story p + p { margin-top: 14px; }
+.belief h3 { margin: 0 0 20px; color: var(--accent); font: 500 14px/1.5 var(--sans); }
+.belief h3 span { display: inline-block; color: var(--muted); font-weight: 400; }
+.belief h3 span::before { content: "·"; margin: 0 .55em 0 .3em; }
+.belief-old, .belief-new, .belief-coda { font-family: var(--serif); font-weight: 500; text-wrap: pretty; }
+.belief-old { position: relative; font-size: 25px; line-height: 1.18; color: #cdc7bc; }
+.belief-old s { text-decoration-color: var(--pencil); text-decoration-thickness: 1.5px; }
+.belief-old.has-ink s { text-decoration: none; }
+.belief-old svg { position: absolute; height: 10px; fill: var(--pencil); pointer-events: none; }
+.belief-new { margin-top: 15px; font-size: clamp(30px, 3vw, 37px); line-height: 1.07; letter-spacing: -.022em; text-wrap: balance; }
+.belief-coda { color: var(--accent); font-size: 25px; line-height: 1.25; }
+.belief-story .belief-coda { margin-top: 24px; }
+.belief-next {
+  gap: 16px;
+  margin-top: 14px;
+  min-height: 44px;
+  color: var(--accent);
+  font: italic 500 22px/1.22 var(--serif);
+  text-align: left;
+}
+.belief-next svg { width: 25px; flex: none; transition: transform .18s ease-out; }
+.belief figure, .belief-side { grid-column: 1; grid-row: 1 / span 2; }
+.belief video { display: block; width: 100%; aspect-ratio: 8/5; object-fit: contain; }
+.belief figcaption { margin-top: 9px; gap: 14px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.belief figcaption button { min-width: 44px; min-height: 44px; text-align: right; text-decoration: underline; text-underline-offset: .3em; }
+.belief-history { margin-top: 23px; padding-top: 17px; border-top: 1px solid var(--rule); }
+.belief-history h4 { color: var(--accent); font: 500 13px/1.5 var(--sans); margin: 0 0 6px; }
+.belief-history button {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: baseline;
+  width: 100%;
+  min-height: 44px;
+  padding-block: 7px;
+  text-align: left;
+  color: var(--muted);
+  font: italic 500 20px/1.16 var(--serif);
+}
+.belief-history em { white-space: pre-line; }
+.belief-history span { font: 400 12px/1 var(--sans); font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) {
+  .beliefs-track button:hover, .belief-history button:hover { color: var(--accent); }
+  .belief-next:hover { color: var(--ink); }
+  .belief-next:hover svg { transform: translateX(4px); }
+}
+@media (max-width: 700px) {
+  .about-content { margin-block: 16px 54px; }
+  .about-footer { margin-top: 24px; }
+  .beliefs { padding-top: 25px; scroll-margin-top: 12px; }
+  .beliefs h2 { font-size: clamp(27px, 7.8vw, 36px); }
+  .beliefs-controls { gap: 0; margin-right: -8px; }
+  .beliefs-controls button { width: 44px; }
+  .beliefs-controls svg { width: 23px; }
+  .beliefs-count { font-size: 11px; }
+  .beliefs-track { margin: 14px -8px 24px; }
+  .beliefs-track button { font-size: clamp(10px, 2.9vw, 13px); }
+  .belief { display: flex; flex-direction: column; align-items: stretch; }
+  .belief-side { display: contents; }
+  .belief h3 { font-size: 13px; margin-bottom: 14px; }
+  .belief h3 span { display: block; margin-top: 2px; }
+  .belief h3 span::before { content: none; }
+  .belief-old { font-size: 22px; }
+  .belief-new { margin-top: 11px; font-size: 29px; }
+  .belief figure { margin: 20px auto 0; width: min(100%, 440px); }
+  .belief figcaption { margin-top: 0; }
+  .belief-story { margin-top: 12px; font-size: 15px; line-height: 1.62; }
+  /* Keep the landing place in view, even on a short phone screen. */
+  .belief-history { display: contents; }
+  .belief-history button, .belief-history h4 { order: 1; }
+  .belief-history h4 { margin-top: 22px; }
+  .belief-history:has(button:only-of-type) h4 { display: none; }
+  .belief-history button:first-of-type {
+    order: -1;
+    margin: -7px 0 19px;
+    padding: 0 0 13px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .belief:last-of-type .belief-story { display: contents; }
+  .belief:last-of-type .belief-story > p:first-child { margin-top: 12px; }
+  .belief-coda { order: 2; }
+  .belief-next { width: 100%; }
+}
+@media (max-width: 370px) {
+  .beliefs-count { display: none; }
+  .beliefs-track { margin-inline: -12px; }
+}
+@media print {
+  .beliefs .belief[hidden] { display: grid !important; }
+  .belief-flight { display: none; }
+  .beliefs-controls, .beliefs-track, .belief button, .belief-history { display: none; }
+  .beliefs.is-ready .belief { break-inside: avoid; margin-top: 32px; }
+  .belief-old svg { display: none; }
+  .belief.waiting .belief-new { opacity: 1; }
+  .belief-old.has-ink s { text-decoration: line-through; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .belief.waiting .belief-old s { text-decoration: none; }
+  .belief.waiting .belief-new { opacity: 0; }
+}
