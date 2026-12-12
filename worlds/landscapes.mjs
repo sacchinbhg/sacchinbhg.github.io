@@ -1,4 +1,5 @@
 import * as THREE from '../vendor/three/three.module.js';
+import {sky, sun, ridges, pines, flecks, rocks, gulls} from './scenery.mjs';
 import {TAU} from './stage.mjs';
 
 function mushroom(s,parent,h,r,capColor,spotted) {
@@ -28,11 +29,32 @@ function mushroom(s,parent,h,r,capColor,spotted) {
 
 export function mushrooms(s) {
   s.light('#d0abbd','#39322f','#ffd1a8','#231522');
+  sky(s,'#75413e','#a86e63','#161022');
+  pines(s,-4,-10,9);
+  flecks(s,630,'#ffc981',.24,.033);
+  rocks(s,-3.6,.7,125,'#516a3b');
+  // In the undergrowth, slender grass, curled fiddleheads and lit pin mushrooms.
+  s.scatter(s.scene,'pebble',850,(o,i)=>{
+    const h=.08+s.random()**2*.48;
+    o.position.set((s.random()-.5)*22,-3.58+h*.45,(s.random()-.5)*8);
+    o.scale.set(.042,h,.06);o.rotation.z=Math.sin(i)*.59;
+    return i%3?'#568652':'#94ad61';
+  });
+  for(const x of [-.91,-.28,.35,.89]){
+    const clump=s.anchor(x,-3.47,1.32);
+    for(let k=0;k<4;k++){
+      const h=.42+s.random()*.67;
+      s.beam(clump,[k*.23,0,0],[k*.27,h,0],.04,.021,'#cba785');
+      s.ball(clump,[k*.27,h,0],[.17,.135,.16],'#ffad60',true);
+    }
+    const curl=Array.from({length:20},(_,i)=>[.15+.22*Math.cos(i*.38)*(1-i/25),1.53+.25*Math.sin(i*.38)*(1-i/25),0]);
+    s.line(clump,[[0,0,0],[.13,.71,0],[.33,1.15,0],...curl],.041,'#adc75e');
+  }
   s.terrain((x,z)=>-3.65+.16*Math.sin(z*.81+x*.42),['#312b2e','#544338']);
   for(const [x,z,h,r,col,spots,px] of [[-.51,.55,4.65,1.83,'#d97469',true,-.45],
     [-.70,-1,2.28,1.15,'#a94c54',true,-.76],[.61,-.4,3.35,1.42,'#a387b2',false,.55],
     [.43,.95,1.42,.80,'#b98955',false,.29],[.76,1.4,1.04,.62,'#af6950',true,.81]]){
-    const cluster=s.anchor(x,-3.50,z,1,[px,-3.50,.74]);
+    const cluster=s.anchor(x,-3.50,z,1,[px,-3.50,.59]);
     mushroom(s,cluster,h,r,col,spots);
   }
   for(let i=0;i<17;i++){
@@ -99,13 +121,19 @@ function balloon(s,anchor,colors,phase) {
 
 export function balloons(s) {
   s.light('#dbe2ea','#485775','#ffe5c2','#1d2639');
+  sky(s,'#c0745b','#a5b0bd','#18243e');
+  sun(s,-.15,4.55,1.08,'#ffa75e',[.56,7.98,.81]);
+  gulls(s,.75,4.22,.86);
+  ridges(s,-4.62,7,['#38405e','#333e50'],-16);
+  pines(s,-4.62,-3,2.57);
+  pines(s,-4.62,.42,1.45,82);
   s.terrain((x,z)=>-4.55+.23*Math.sin(.6*x+.5*z),['#273c4b','#375058']);
   for(const [x,z,h,w] of [[-.80,-10,5.8,5.6],[-.41,-14,5,5],[.14,-14,4.55,5.8],[.63,-9,6.1,5.4],[.91,-7,4.1,4.4]]){
     peak(s,s.anchor(x,-4.55,z,1,[x,-4.55,.77]),h,w);
   }
   balloon(s,s.anchor(-.49,2.55,1.0,1.36,[-.39,2.99,.68]),['#e08061','#e7ba75','#804e55'],.4);
   balloon(s,s.anchor(.54,1.67,-2.3,.97,[.45,1.65,.65]),['#70abad','#dec5a2','#467782'],2.7);
-  balloon(s,s.anchor(.16,4.91,-6,.57,[.32,5.45,.81]),['#c78783','#edcb97','#96666e'],4.5);
+  balloon(s,s.anchor(.16,4.91,-6,.57,[-.63,6.51,.75]),['#c78783','#edcb97','#96666e'],4.5);
 }
 
 function tower(s,parent,w,h,d,palette,random) {
@@ -128,6 +156,9 @@ function tower(s,parent,w,h,d,palette,random) {
 
 export function city(s) {
   s.light('#a0afcd','#2f283d','#f6b8a1','#161627');s.stars(210,'#9298b3');
+  sky(s,'#5e374c','#805972','#11142e');
+  sun(s,.32,5.69,1.16,'#ffd48e');
+  flecks(s,560,'#8ecede',-.95,.023);
   s.terrain(()=>-4.65,['#211e33','#333044']);
   const cityColors=[['#403d58','#e8ae78','#6d6075'],['#354656','#8dbfb6','#64767f'],['#57404e','#edb79c','#81616a']];
   for(let i=0;i<19;i++){
@@ -148,6 +179,15 @@ export function city(s) {
     s.beam(viaduct,[x,-1.18,.21],[x+.81,-.23,.21],.11,.12,'#625d69');
     s.beam(viaduct,[x,-1.18,.21],[x-.81,-.23,.21],.11,.12,'#625d69');
   }
+  for(let i=-9;i<=9;i++){
+    const x=i*2.3;
+    s.beam(viaduct,[x,0,-.43],[x,1.55,-.43],.045,.027,'#927987');
+    s.line(viaduct,[[x,1.51,-.43],[x+1.15,1.29,-.43],[x+2.3,1.51,-.43]],.018,'#b08774');
+    s.ball(viaduct,[x,1.48,-.4],[.054,.054,.054],'#f8be78',true);
+  }
+  s.scatter(viaduct,'box',188,(o,i)=>{
+    o.position.set(i*.23-21,0,.46);o.scale.set(.056,.38,.082);return '#b6a496';
+  });
   const train=s.group(viaduct);
   for(let i=0;i<3;i++){
     const x=i*1.83;

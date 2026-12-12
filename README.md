@@ -10,10 +10,10 @@ Serve this folder with any static HTTP server, then open index.html. For example
 
 ## Pages and entry points
 
-- index.html is Small infinities, a collection of eleven interactive ASCII worlds with Sangam poetry & art and About navigation.
+- index.html is Small infinities, a collection of 33 interactive ASCII worlds with Sangam poetry & art and About navigation.
 - landing.css supplies the quiet dark layout and shared typography for Home, About, and Sangam poetry.
 - landing.mjs loads the homepage and handles legacy section redirects.
-- worlds/ contains the theme catalog, shuffle logic, shared playback controls and ten illustrated Three.js scenes.
+- worlds/ contains the theme catalog, shuffle logic, shared playback controls and 32 illustrated Three.js scenes.
 - aquarium/ contains the full-page Three.js aquarium, original mesh creatures, GPU ASCII pass, and the centered identity layout. See aquarium/README.md for its architecture and controls.
 - ascii-world.mjs and ascii-world.css retain the earlier surface-sampled aquarium for legacy work; the homepage no longer loads them.
 - models/aquarium-catalog.mjs supplies 44 aquatic creature models from ocean.mjs, wildlife.mjs, and reef-fish.mjs, plus eight rooted habitat models from reef-habitat.mjs. It assigns creature motion profiles and size limits.
@@ -33,13 +33,15 @@ Serve this folder with any static HTTP server, then open index.html. For example
 
 ## Homepage behavior
 
-Each visit opens one of eleven full-screen ASCII worlds. The homepage and its **New world** button draw from the same shuffled collection. The tab remembers which worlds it has shown until all eleven have appeared, then starts another cycle. Each scene has a portrait composition and keeps the central name and navigation readable.
+Each visit opens one of 33 full-screen ASCII worlds. The homepage and its **New world** button draw from the same shuffled collection. The tab remembers which worlds it has shown until all 33 have appeared, then starts another cycle. Select the world name in the lower left to open the alphabetical picker. A manual selection counts toward the same cycle. Closing the picker restores the previous playback state. Each scene has a portrait composition and keeps the central name and navigation readable.
 
-The worlds share a GPU ASCII pass, a cached character atlas and the local Three.js renderer. The artwork paints at up to 30 frames per second and caps the device pixel ratio at 1.5. The aquarium runs its own 60 Hz steering simulation for 18 creatures on desktop and 12 on phones.
+The worlds share a GPU ASCII pass and the local Three.js renderer. The pass blends five samples per cell, follows contours with directional strokes, and filters the character atlas at the screen’s pixel density. Skies use seeded, layered noise. Geometry shared by repeated objects such as flowers, pine trees, and snowflakes is instanced. The artwork paints at up to 30 frames per second and caps the device pixel ratio at 1.5. The aquarium runs its own 60 Hz steering simulation for 18 creatures on desktop and 12 on phones.
 
 Drag or use arrow keys to look around. Home resets the camera. Pause freezes the scene, and switching worlds preserves the pause setting. Reduced motion starts paused. Hidden tabs suspend rendering and the animation clock.
 
-Use `?theme=mars` or `?theme=dinosaurs` to open a particular world. Other theme IDs are `aquarium`, `moon`, `antarctica`, `dunes`, `mushrooms`, `balloons`, `saturn`, `city` and `marsh`. Pinned previews offer **Reshuffle** to generate a new seed for that world. Add `&seed=82&paused=1` for a repeatable still. The original `?seed=82&paused=1` link still opens the aquarium.
+Use `?theme=mars` or `?theme=dinosaurs` to open a particular world. See [the catalog](worlds/catalog.mjs) for the complete list of theme IDs, names, and screen-reader descriptions. Pinned previews offer **Reshuffle** to generate a new seed for that world. Add `&seed=82&paused=1` for a repeatable still. The original `?seed=82&paused=1` link still opens the aquarium.
+
+Run `node --test tests/worlds.test.mjs` to verify the catalog, shuffle, picker history and 32 dioramas in desktop and portrait layouts. Preview the aquarium and the shared ASCII pass in a WebGL browser. To add another world, export a builder from a scene module, register it in `worlds/diorama.mjs`, add a catalog entry, and update the count in the metadata and tests.
 
 The full-page background and central identity take layout inspiration from [Andrew Hunter's portfolio](https://andrewhunter.lol/). The earlier character-art references were Mukund Kapoor's [ASCII Chrome Theme](https://github.com/Mukundkapoor26/ascii-chrome-theme) and [Devault's ASCII generator](https://devault-ascii.pages.dev/ascii-generator/). The mesh artwork, ASCII shader, and aquarium composition are original. No artwork or source code from these references was copied.
 

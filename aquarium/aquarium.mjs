@@ -28,7 +28,7 @@ export function makeAquarium({seed, generation, pixelRatio}) {
       float b=sin(q.x*3.6+q.y*1.2-time*.22)+cos(q.y*2.2-q.x*.8+time*.31);
       float caustic=pow(max(0.,1.-abs(a)*.62),12.)*.65+pow(max(0.,1.-abs(b)*.7),16.)*.35;
       float grain=fract(sin(dot(q,vec2(219.3,371.1)))*43758.5453);
-      vec3 c=vec3(.012,.032,.035)+vec3(.04,.07,.06)*caustic;
+      vec3 c=vec3(.012,.032,.035)+vec3(.078,.13,.12)*caustic;
       c+=grain*.004;
       gl_FragColor=vec4(c,1.);
       #include <tonemapping_fragment>
@@ -36,14 +36,14 @@ export function makeAquarium({seed, generation, pixelRatio}) {
     }`});
   const floor=new THREE.Mesh(floorGeo,floorMat);scene.add(floor);
 
-  const bubbleGeo=new THREE.BufferGeometry(),bubbleData=new Float32Array(110*3),bubbleRandom=rng(71);
+  const bubbleGeo=new THREE.BufferGeometry(),bubbleData=new Float32Array(290*3),bubbleRandom=rng(71);
   for(let i=0;i<bubbleData.length;i+=3){bubbleData[i]=(bubbleRandom()-.5)*19;bubbleData[i+1]=(bubbleRandom()-.5)*12;bubbleData[i+2]=(bubbleRandom()-.5)*9;}
   bubbleGeo.setAttribute('position',new THREE.BufferAttribute(bubbleData,3));
   const bubbleMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:{value:0},pixelRatio:{value:pixelRatio}},
     vertexShader:`uniform float time,pixelRatio; varying float fade;
       void main(){vec3 p=position;p.y=mod(p.y+6.+time*(.16+.02*mod(position.x,3.)),12.)-6.;p.x+=sin(time*.4+p.y)*.08;
-      vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp(60./-mv.z,1.4,4.)*pixelRatio;fade=.18+.2*sin(position.x*2.);}`,
-    fragmentShader:'varying float fade;void main(){float d=length(gl_PointCoord-.5);float ring=smoothstep(.5,.36,d)*smoothstep(.22,.36,d);gl_FragColor=vec4(.45,.75,.8,ring*fade);}'});
+      vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=clamp((78.+32.*sin(position.y*12.))/-mv.z,2.,8.)*pixelRatio;fade=.25+.21*sin(position.x*2.);}`,
+    fragmentShader:'varying float fade;void main(){float d=length(gl_PointCoord-.5);float ring=(1.-smoothstep(.36,.5,d))*smoothstep(.17,.36,d);gl_FragColor=vec4(.45,.75,.8,ring*fade);}'});
   scene.add(new THREE.Points(bubbleGeo,bubbleMat));
 
   // Quiet light shafts, behind the animals; all of this also passes through ASCII.
@@ -52,7 +52,7 @@ export function makeAquarium({seed, generation, pixelRatio}) {
     const mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
       uniforms:{time:{value:0},phase:{value:i}},
       vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader:'varying vec2 vUv;uniform float time,phase;void main(){float edge=pow(sin(vUv.x*3.14159),3.);float strength=edge*vUv.y*.018*(.8+.2*sin(time*.3+phase));gl_FragColor=vec4(.22,.58,.69,strength);}'});
+      fragmentShader:'varying vec2 vUv;uniform float time,phase;void main(){float edge=pow(sin(vUv.x*3.14159),3.);float strength=edge*vUv.y*.048*(.8+.2*sin(time*.3+phase));gl_FragColor=vec4(.22,.58,.69,strength);}'});
     const mesh=new THREE.Mesh(new THREE.PlaneGeometry(2.1,17),mat);mesh.position.set(-7+i*4.3,1,-4.5);mesh.rotation.z=-.20;shafts.add(mesh);
   }
 
@@ -60,9 +60,9 @@ export function makeAquarium({seed, generation, pixelRatio}) {
   const habitat=makeHabitat(random);sceneRoot.add(habitat.root);
   const colors=['#ee8358','#43c5b7','#d7b34b','#9583d5','#d56a9d','#84b45f'];
   const specs=[
-    ['turtle',-.52,.22,.28,1.44],['jelly',.53,.40,.02,1.36],['ray',.15,-.28,-.56,1.35],
+    ['turtle',-.52,.22,.28,1.44],['jelly',.53,.40,.02,1.36],['ray',.095,-.32,-.24,1.49],
     ['clownfish',-.60,-.17,.25,.82],['angelfish',.56,-.08,-.12,.72],['reef',-.06,.43,-.17,.74],
-    ['jelly',-.67,.46,-.55,.78],['reef',.10,-.38,.15,.76],['clownfish',.69,.29,-.5,.61],
+    ['jelly',-.67,.46,-.55,.78],['reef',-.16,-.48,.15,.68],['clownfish',.69,.29,-.5,.61],
     ['angelfish',-.54,-.43,-.19,.60],['neon',.28,.12,-.45,.48],['neon',.40,.07,-.40,.43],
     ['neon',.25,.23,-.57,.43],['neon',.53,.17,-.63,.42],['jelly',.73,-.32,.02,.78],
     ['reef',-.23,-.26,-.55,.62],['clownfish',.35,-.57,.32,.56],['reef',-.75,.06,-.40,.52]
@@ -86,7 +86,7 @@ export function makeAquarium({seed, generation, pixelRatio}) {
     if(world&&narrowLayout!==mobile){
       // Portrait composition gets its own vertical rhythm instead of squeezing
       // the desktop school into the same band of water.
-      const portrait=[[-.30,.43],[.45,.60],[.08,-.24],[.48,.02],[-.45,-.26],[-.48,.67],[-.60,.22],[.34,-.49],[-.48,-.48],[.47,-.24],[-.34,-.06],[.44,.26]];
+      const portrait=[[-.30,.43],[.45,.60],[.07,-.38],[.48,.02],[-.52,-.19],[-.48,.67],[-.60,.22],[.34,-.49],[-.48,-.48],[.61,-.23],[-.34,-.06],[.44,.26]];
       world.agents.forEach((agent,i)=>{const point=mobile&&portrait[i]?portrait[i]:animals[i].start;agent.p[0]=point[0];agent.p[1]=-point[1]*1.45;agent.v=[0,0,0];agent.target=[agent.p[0]+(Math.cos(agent.heading)>0?.30:-.30),agent.p[1],agent.p[2]];});
       narrowLayout=mobile;
     }

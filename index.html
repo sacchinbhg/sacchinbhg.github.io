@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#050b0e">
-  <meta name="description" content="Eleven moving ASCII worlds by Sacchin Sundar. Explore a coral reef, the surface of Mars, a dinosaur valley and more.">
+  <meta name="description" content="33 moving ASCII worlds by Sacchin Sundar. Explore a coral reef, the surface of Mars, a dinosaur valley and more.">
   <title>Sacchin Sundar — Small infinities</title>
   <meta property="og:title" content="Sacchin Sundar — Small infinities">
-  <meta property="og:description" content="Small infinities is a collection of eleven interactive ASCII worlds by Sacchin Sundar.">
+  <meta property="og:description" content="Small infinities is a collection of 33 interactive ASCII worlds by Sacchin Sundar.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sacchinbhg.github.io/">
   <meta name="twitter:card" content="summary">
@@ -16,8 +16,8 @@
   <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="landing.css">
-  <link rel="stylesheet" href="aquarium/style.css?v=1">
-  <script type="module" src="landing.mjs?v=13"></script>
+  <link rel="stylesheet" href="aquarium/style.css?v=2">
+  <script type="module" src="landing.mjs?v=14"></script>
 </head>
 <body>
   <a class="skip-link" href="#aquarium">Skip to the artwork</a>
@@ -36,13 +36,20 @@
       </nav>
     </header>
     <footer class="study-footer">
-      <p class="study-caption" id="study-caption">Small infinities</p>
+      <button class="study-caption" id="study-caption" type="button" aria-haspopup="dialog" aria-controls="worlds" disabled>Small infinities</button>
       <p id="study-hint">Drag to look around</p>
       <div class="study-controls" role="group" aria-label="Artwork controls">
         <button id="motion" type="button">Pause</button>
         <button id="new-scene" type="button">New world</button>
       </div>
     </footer>
+    <dialog id="worlds" aria-labelledby="worlds-title">
+      <header>
+        <h2 id="worlds-title">Choose a world</h2>
+        <form method="dialog"><button autofocus>Close</button></form>
+      </header>
+      <div id="world-list"></div>
+    </dialog>
     <p class="sr-only" role="status" aria-live="polite" id="study-status"></p>
   </div>
 </body>

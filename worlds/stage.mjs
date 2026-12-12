@@ -7,7 +7,7 @@ export const TAU = Math.PI * 2;
 export function createStage(seed) {
   const scene = new THREE.Scene(), random = rng(seed);
   scene.background = new THREE.Color('#080d14');
-  const materials = new Map(), anchors = [], animations = [];
+  const materials = new Map(), cylinders = new Map(), anchors = [], animations = [];
   const sphere = new THREE.SphereGeometry(1, 28, 20), cube = new THREE.BoxGeometry(1, 1, 1);
   const pebble = new THREE.SphereGeometry(1, 12, 8), speck = new THREE.SphereGeometry(1, 8, 6);
   const pointUp = new THREE.Vector3(0, 1, 0);
@@ -49,7 +49,9 @@ export function createStage(seed) {
   }
   const box = (p, xyz, scale, color, glow) => mesh(p, cube, color, xyz, scale, glow);
   function cylinder(p, xyz, top, bottom, height, color, sides = 20) {
-    return mesh(p, new THREE.CylinderGeometry(top, bottom, height, sides), color, xyz);
+    const key = [top,bottom,sides].join('/');
+    if (!cylinders.has(key)) cylinders.set(key, new THREE.CylinderGeometry(top,bottom,1,sides));
+    return mesh(p, cylinders.get(key), color, xyz, [1,height,1]);
   }
   function beam(p, from, to, bottom, top, color, sides = 10) {
     const a = new THREE.Vector3(...from), b = new THREE.Vector3(...to), direction = b.clone().sub(a);
@@ -67,7 +69,8 @@ export function createStage(seed) {
     const steps = points.length * 6, sides = 12, vertices = [], indices = [];
     for (let i = 0; i <= steps; i++) {
       const u = i / steps, center = curve.getPoint(u), tangent = curve.getTangent(u);
-      const normal = new THREE.Vector3(0, 0, 1).cross(tangent).normalize();
+      const normal = Math.abs(tangent.z) > .999 ? new THREE.Vector3(1,0,0) : new THREE.Vector3(0,0,1);
+      normal.cross(tangent).normalize();
       const binormal = tangent.clone().cross(normal), at = u * (radii.length - 1), j = Math.floor(at);
       const radius = THREE.MathUtils.lerp(radii[j], radii[Math.min(j + 1, radii.length - 1)], at - j);
       for (let k = 0; k < sides; k++) {
@@ -83,27 +86,47 @@ export function createStage(seed) {
     geo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
     geo.setIndex(indices); geo.computeVertexNormals(); return mesh(p, geo, color, [0, 0, 0]);
   }
+  // One draw for a whole field of independently oriented, tinted details.
+  function scatter(parent, shape, count, place, glow = false) {
+    const geometry = {box: cube, pebble, speck}[shape] ?? shape;
+    const batch = new THREE.InstancedMesh(geometry, paint('#ffffff', glow), count);
+    const item = new THREE.Object3D(), tint = new THREE.Color();
+    for (let i = 0; i < count; i++) {
+      item.position.set(0,0,0); item.scale.setScalar(1); item.rotation.set(0,0,0);
+      const color = place(item, i);
+      item.updateMatrix();
+      batch.setMatrixAt(i, item.matrix);
+      batch.setColorAt(i, tint.set(color));
+    }
+    parent.add(batch);
+    return batch;
+  }
   function terrain(height, palette) {
-    const geo = new THREE.PlaneGeometry(74, 54, 148, 94);
+    const geo = new THREE.PlaneGeometry(74, 54, 256, 180);
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position, colors = [];
     const low = new THREE.Color(palette[0]), high = new THREE.Color(palette[1]), tint = new THREE.Color();
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), z = pos.getZ(i) - 12, y = height(x,z);
       pos.setXYZ(i, x, y, z);
-      const band = .5 + .30 * Math.sin(x * .7 + z * 1.5 + y * 6) + .20 * Math.sin(z * 3.5 - x * .4);
+      const band = .47 + .23 * Math.sin(x * .7 + z * 1.5 + y * 6) + .15 * Math.sin(z * 3.5 - x * .4)
+        + .09 * Math.sin(9*z + 2*x + 2*Math.sin(x+z)) + .06 * Math.cos(16*x - z*12);
       colors.push(...tint.copy(low).lerp(high, band).toArray());
     }
     geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     geo.computeVertexNormals();
-    mesh(scene, geo, new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1}), [0, 0, 0]);
+    return mesh(scene, geo, new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, color: '#c3c5ca'}), [0, 0, 0]);
   }
   function stars(count, color = '#bbd0e5') {
-    const vertices = [];
-    for (let i = 0; i < count; i++) vertices.push((random()-.5)*76, (random()-.42)*40, -12-random()*14);
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(vertices,3));
-    scene.add(new THREE.Points(geo, new THREE.PointsMaterial({color, size:.12, fog:false})));
+    for (let layer=0; layer<3; layer++) {
+      const vertices = [];
+      const n = Math.ceil(count * [2.3,.55,.11][layer]);
+      for (let i=0;i<n;i++) vertices.push((random()-.5)*66,(random()-.45)*32,-11-random()*13);
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+      const mat = new THREE.PointsMaterial({color, size:[.09,.16,.24][layer], fog:false});
+      scene.add(new THREE.Points(geo, mat));
+    }
   }
   function resize(w,h) {
     const portrait = w / h < .95;
@@ -114,6 +137,6 @@ export function createStage(seed) {
       a.object.scale.setScalar(a.scale * factor);
     }
   }
-  return {scene, random, light, group, anchor, mesh, ball, box, cylinder, beam, line, ring, limb, terrain, stars,
+  return {scene, random, scatter, light, group, anchor, mesh, ball, box, cylinder, beam, line, ring, limb, terrain, stars,
     animate: fn => animations.push(fn), resize, update(t) { for (const fn of animations) fn(t); }};
 }

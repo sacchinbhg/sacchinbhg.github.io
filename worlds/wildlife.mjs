@@ -1,4 +1,5 @@
 import * as THREE from '../vendor/three/three.module.js';
+import {sky, sun, ridges, water, bloom, flecks, rocks} from './scenery.mjs';
 import {TAU} from './stage.mjs';
 
 function frond(s, palm, height, length, angle, color) {
@@ -27,6 +28,10 @@ function sauropod(s,parent, hide, spots) {
   const tail=s.group(d,-.9,1.1,0);
   s.limb(tail,[[0,0,0],[-.65,.01,0],[-1.28,.13,-.10],[-2.22,.42,-.17],[-2.69,.66,-.03]],
     [.43,.29,.15,.069,.01],hide);
+  for(let i=0;i<15;i++){
+    const u=i/14,x=-1.23+u*2.35,y=1.05+.67*Math.sqrt(1-(x/1.37)**2);
+    s.beam(d,[x,y-.056,0],[x-.069,y+.142,0],.088,.005,spots,6);
+  }
   const legs=[];
   for(const side of [-1,1]) for(const x of [-.78,.72]){
     const leg=s.group(d,x,.97,side*.34);
@@ -61,15 +66,24 @@ function pterosaur(s,anchor,phase) {
 
 export function dinosaurs(s) {
   s.light('#cfdeb4','#243c30','#fbe1a2','#142723');
+  sky(s,'#bb8755','#e5b878','#1b4950');
+  sun(s,-.64,4.4,1.88,'#ffdb88');
+  ridges(s,-3.7,6.3,['#527867','#284e48'],-15);
+  rocks(s,-3.58,.22,160,'#586948');
+  s.scatter(s.scene,'pebble',950,(o,i)=>{
+    o.position.set((s.random()-.5)*30,-3.46,(s.random()-.5)*9);
+    o.scale.set(.066,s.random()*.47+.13,.035);o.rotation.z=Math.sin(i);
+    return i%4?'#538448':'#b9b455';
+  });
   s.terrain((x,z)=>-3.56+.15*Math.sin(x*.75-z*.3),['#213e32','#53653a']);
   for(const [x,z,h] of [[-.84,-10,3.8],[-.52,-14,3.1],[.64,-12,4.7],[.93,-13,4.2]]){
     const ridge=s.anchor(x,-3.55,z,1,[x,-3.55,.78]);
     s.ball(ridge,[0,0,0],[3.8,h,2.4],'#345647');
   }
-  const parent=s.anchor(-.51,-3.46,1,1.19,[-.24,-3.42,.66]);
+  const parent=s.anchor(-.59,-3.46,1,1.12,[-.32,-3.42,.57]);
   parent.rotation.y=-.16;
   const adult=sauropod(s,parent,'#92ac78','#c9b577');
-  const young=s.anchor(.57,-3.48,-.65,.68,[.62,-2.88,.65]);
+  const young=s.anchor(.57,-3.48,-.65,.68,[.66,-3.34,.56]);
   young.rotation.y=2.78;
   const calf=sauropod(s,young,'#b89c6a','#d1c28c');
   s.animate(t=>{adult(t);calf(t+2.1);});
@@ -99,7 +113,9 @@ function penguin(s,parent,phase) {
 
 export function antarctica(s) {
   s.light('#c7edff','#24415f','#e0f7ff','#102330');
-  s.stars(170, '#9fbcc5');
+  sky(s,'#244460','#28596e','#090f21',.62);
+  flecks(s,780,'#e4faff',-.39,.036);
+  s.stars(380,'#9fbcc5');
   // Translucent curtains above the southern ice, brightest along the folded hem.
   for(let layer=0;layer<2;layer++){
     const geo=new THREE.PlaneGeometry(48,1,128,10),pos=geo.attributes.position,colors=[];
@@ -115,13 +131,19 @@ export function antarctica(s) {
     const ribbon=s.mesh(s.scene,geo,mat,[0,0,-12-layer]);
     s.animate(t=>{ribbon.position.y=.14*Math.sin(t*.24+layer);ribbon.position.x=.42*Math.sin(t*.13+layer);});
   }
-  s.terrain((x,z)=>-3.7+.07*Math.sin(x*.8+z*2),['#10354d','#256075']);
+  water(s,-3.7,['#10354d','#256075']);
+  ridges(s,-3.8,3.85,['#5886a3','#436682'],-13);
   for(const [x,z,h,w] of [[-.79,-6,5.2,3.15],[-.52,-10,3,2.85],[.73,-9,4.4,3.7],[.96,-6,2.7,2.6]]){
     const berg=s.anchor(x,-3.76,z,1,[x,-3.74,.75]);
     const flank=s.cylinder(berg,[0,h*.30,0],w*.65,w,h*.86,'#4c9fbd',6);
     flank.scale.z=.66;
     const crown=s.cylinder(berg,[-.12*w,h*.79,0],w*.19,w*.66,h*.43,'#c3e8e7',6);
     crown.rotation.z=.13;
+    for(let i=0;i<9;i++){
+      const a=i*TAU/9;
+      const shard=s.cylinder(berg,[w*.7*Math.cos(a),.18*h,w*.46*Math.sin(a)],.045,.24*w,h*(.62+.45*s.random()),i%2?'#94d5d7':'#67adc6',5);
+      shard.rotation.z=-.18*Math.cos(a);
+    }
   }
   function floe(x,z,w,portrait){
     const p=s.anchor(x,-3.38,z,1,portrait);
@@ -129,8 +151,8 @@ export function antarctica(s) {
     const snow=s.cylinder(p,[0,.28,0],w*.96,w,.15,'#dee9df',9);snow.scale.z=.65;
     return p;
   }
-  const flock=floe(-.31,1.9,2.84,[-.14,-3.33,.72]);
-  for(const [x,z,scale,phase] of [[-.86,.03,1.32,.2],[.42,.27,1.08,3],[1.3,-.16,.68,1.5]]){
+  const flock=floe(-.31,1.9,2.84,[-.14,-3.33,.77]);
+  for(const [x,z,scale,phase] of [[-.86,.03,1.49,.2],[.42,.27,1.22,3],[1.3,-.16,.68,1.5]]){
     const parent=s.group(flock,x,.38,z);parent.scale.setScalar(scale);penguin(s,parent,phase);
   }
   const far=floe(.58,-1.6,1.55,[.60,-3.39,.54]);
@@ -154,6 +176,14 @@ function camel(s,parent,phase) {
     s.ball(c,[1.12,2.08,side*.067],[.046,.10,.038],hide);
     s.ball(c,[1.30,1.99,side*.121],[.025,.029,.013],'#49352c');
   }
+  for(const side of [-1,1]){
+    s.box(c,[-.24,1.19,side*.31],[.62,.47,.064],'#ad4837');
+    for(let i=0;i<5;i++){
+      const x=-.51+i*.13;
+      s.box(c,[x,1.17,side*.35],[.051,.42,.024],i%2?'#57364c':'#fabc66');
+      s.ball(c,[x,.91,side*.35],[.041,.062,.041],'#56b7b0');
+    }
+  }
   s.line(c,[[-.67,1.19,0],[-.88,.98,.04],[-.92,.73,.03]],.041,hide);
   const legs=[];
   for(const x of [-.49,.46]) for(const z of [-.19,.19]){
@@ -167,11 +197,19 @@ function camel(s,parent,phase) {
 
 export function dunes(s) {
   s.light('#f5c795','#764335','#ffd49a','#44282c');
+  sky(s,'#cb7643','#de905f','#251936');
+  ridges(s,-3.6,5.77,['#b86746','#8d4436'],-17);
+  flecks(s,340,'#ffc570',.17,.024);
   const height=(x,z)=>-3.5+.12*Math.sin(x*.52+z*.44) + Math.max(0,-z-2)*.12*(1+.58*Math.sin(x*.28+z*.23));
   s.terrain(height,['#583643','#9d6247']);
-  const sun=s.anchor(.54,3.36,-13,1,[.31,4.72,.85]);
-  s.ball(sun,[0,0,0],[1.66,1.66,1.66],'#e69c65',true);
-  for (const [x,z,k,phase,px] of [[-.54,.72,1.13,0,-.46],[-.16,-.28,.94,2,.05],[.24,-1.0,.80,4,.53]]) {
+  sun(s,.54,3.36,2.12,'#ffa45f',[.31,4.72,.85]);
+  s.scatter(s.scene,'pebble',640,(o,i)=>{
+    const x=(s.random()-.5)*24,z=(s.random()-.5)*10;
+    o.position.set(x,height(x,z)+.04,z);o.rotation.y=.25*Math.cos(x*.8+z);
+    o.scale.set(.06+s.random()*.31,.015,.023);
+    return i%4?'#502431':'#d58d51';
+  });
+  for (const [x,z,k,phase,px] of [[-.54,.72,1.26,0,-.46],[-.16,-.28,.94,2,.05],[.26,-1.0,.94,4,.53]]) {
     const p=s.anchor(x,-3.45,z,k,[px,-3.47,.61]);p.rotation.y=-.18;camel(s,p,phase);
   }
   for(let i=0;i<15;i++){
@@ -185,10 +223,17 @@ export function dunes(s) {
 
 export function marsh(s) {
   s.light('#a2beb1','#142d33','#e6c494','#112329');
-  const moon=s.anchor(.58,4.62,-12,1,[.34,6.45,.8]);
-  s.ball(moon,[0,0,0],[.76,.76,.76],'#c7c7a3');
-  s.terrain((x,z)=>-3.5+.035*Math.sin(x*1.3+z*3),['#143638','#29564e']);
-  const bird=s.group(s.anchor(-.45,-3.46,.8,1.22,[-.22,-3.45,.78]));
+  sky(s,'#405662','#426371','#0b1929');
+  sun(s,.58,4.62,1.29,'#dddcb6',[.34,6.45,.8]);
+  s.stars(380);
+  ridges(s,-3.65,3.89,['#254544','#173235']);
+  water(s,-3.5,['#143638','#29564e']);
+  for(let i=0;i<11;i++){
+    const x=(s.random()-.5)*19,z=(s.random()-.31)*5;
+    const lily=bloom(s,s.scene,x,-3.28,z,.17+.21*s.random(),i%2?'#f59baf':'#ffe1be');
+    lily.rotation.x=-1.15;
+  }
+  const bird=s.group(s.anchor(-.51,-3.46,.8,1.24,[-.32,-3.54,.61]));
   bird.rotation.y=-.19;
   for(const z of [-.19,.19]){
     const dx=z>0?.20:-.12;

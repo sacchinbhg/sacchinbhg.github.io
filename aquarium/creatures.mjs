@@ -27,6 +27,26 @@ export function tube(parent,points,radius,mat,segments=28){
   const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
   const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,segments,radius,6,false),mat);parent.add(mesh);return mesh;
 }
+// Ribs and branches stay fixed relative to their parent. Combine each group
+// into one indexed mesh before uploading it, leaving moving joints independent.
+function joinTubes(parent, mat) {
+  const tubes=parent.children.filter(child=>child.geometry?.type==='TubeGeometry' && child.material===mat);
+  if(tubes.length<2)return;
+  const positions=[],normals=[],indices=[];
+  for(const tube of tubes){
+    const g=tube.geometry,offset=positions.length/3;
+    for(const index of g.index.array)indices.push(index+offset);
+    positions.push(...g.attributes.position.array);
+    normals.push(...g.attributes.normal.array);
+    parent.remove(tube);
+    g.dispose();
+  }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geo.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
+  geo.setIndex(indices);
+  parent.add(new THREE.Mesh(geo,mat));
+}
 function curve(parent,fn,radius,mat,segments=24){
   return tube(parent,Array.from({length:segments+1},(_,i)=>fn(i/segments)),radius,mat,segments);
 }
@@ -46,6 +66,7 @@ function fin(parent,points,mat,ribs=7){
   for(let i=1;i<ribs;i++){
     const t=i/ribs;curve(parent,s=>[start[0]+(a[0]*(1-t)+b[0]*t-start[0])*s,start[1]+(a[1]*(1-t)+b[1]*t-start[1])*s,.008],.007,ribMaterial,5);
   }
+  joinTubes(parent,ribMaterial);
   return mesh;
 }
 function fishTexture(kind,color){
@@ -56,11 +77,18 @@ function fishTexture(kind,color){
     for(const x of [100,257,414]){c.fillStyle='#17242a';c.fillRect(x-9,0,47,256);c.fillStyle='#f3e6cc';c.fillRect(x,0,29,256);}
   }else if(kind==='angelfish'){
     c.fillStyle='#152b3b';for(const x of [120,245,365])c.fillRect(x,0,29,256);
+  }else if(kind==='reef'){
+    for(let i=0;i<7;i++){
+      c.fillStyle=i%2?'#17374899':'#fff0b3aa';
+      c.beginPath();c.moveTo(90+i*56,0);c.lineTo(144+i*56,0);c.lineTo(116+i*56,128);
+      c.lineTo(144+i*56,256);c.lineTo(90+i*56,256);c.lineTo(105+i*56,128);c.fill();
+    }
+    c.fillStyle='#ffdd74';c.fillRect(0,57,512,10);c.fillRect(0,189,512,10);
   }else if(kind==='neon'){
     c.fillStyle='#68f0e9';c.fillRect(0,43,512,28);c.fillRect(0,169,512,28);
     c.fillStyle='#e46d92';c.fillRect(245,80,267,80);
   }
-  c.lineWidth=1;c.strokeStyle='#ffffff26';
+  c.lineWidth=2;c.strokeStyle='#ffffff47';
   for(let y=0;y<280;y+=14)for(let x=-15;x<530;x+=18){c.beginPath();c.arc(x+(y%28?9:0),y,10,.15,2.5);c.stroke();}
   const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;return tex;
 }
@@ -92,7 +120,7 @@ function shellTexture(){
   for(let y=-25,row=0;y<300;y+=46,row++)for(let x=-30;x<550;x+=58){
     const cx=x+(row%2?29:0);c.beginPath();for(let i=0;i<6;i++){const a=i*TAU/6;c.lineTo(cx+32*Math.cos(a),y+27*Math.sin(a));}c.closePath();
     c.fillStyle=['#789579','#a2aa68','#c0ad66','#8eaa77'][(row+Math.floor((x+30)/58))%4];c.fill();
-    c.strokeStyle='#334c40';c.lineWidth=4;c.stroke();c.strokeStyle='#cfcc8d';c.lineWidth=1;c.stroke();
+    c.strokeStyle='#1d4137';c.lineWidth=7;c.stroke();c.strokeStyle='#efdc96';c.lineWidth=2;c.stroke();
     for(let k=0;k<5;k++){c.beginPath();c.ellipse(cx,y,8+k*3,6+k*2,0,0,TAU);c.strokeStyle='#414d3228';c.stroke();}
   }
   const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;return map;
@@ -120,14 +148,23 @@ export function makeTurtle(){
 }
 
 export function makeRay(){
-  const root=new THREE.Group(),rig=new THREE.Group();root.add(rig);rig.rotation.x=.52;
+  const root=new THREE.Group(),rig=new THREE.Group();root.add(rig);rig.rotation.x=.96;rig.rotation.z=-.16;
   const geo=surface((u,v)=>{
     const z=(v-.5)*3.7,span=Math.abs(z)/1.85,width=.77*(1-Math.pow(span,1.3))+.055;
     const x=(u-.5)*width*2+.28*span;
     return [x,.09*Math.sin(u*Math.PI)*(1-span)-.12*span,z];
   },36,48);
+  // Spots and the pale leading edge share the wing vertices as the ray undulates.
+  const tint=[], uv=geo.attributes.uv;
+  for(let i=0;i<uv.count;i++){
+    const u=uv.getX(i),v=Math.abs(uv.getY(i)-.5)*2;
+    const spot=Math.cos(v*45)*Math.cos(u*29+v*16);
+    const color=u>.91?'#caf2ff':spot>.44?'#cffbff':v>.82?'#53639c':'#6598e8';
+    tint.push(...new THREE.Color(color).toArray());
+  }
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(tint,3));
   const rayMat=material('#809aca',{side:THREE.DoubleSide,roughness:.38});
-  const body=new THREE.Mesh(geo,rayMat);rig.add(body);
+  const body=new THREE.Mesh(geo,material('#ffffff',{vertexColors:true,side:THREE.DoubleSide}));rig.add(body);
   const base=geo.attributes.position.array.slice();
   ellipsoid(rig,[.13,.06,0],[.7,.17,.31],rayMat);eye(rig,.48,.17,.23,.045);
   const tail=curve(rig,t=>[-.6-t*2.3,.02+.13*Math.sin(t*2),.12*Math.sin(t*3)],.025,rayMat,40);
@@ -152,10 +189,11 @@ export function makeJelly(color='#de9ace'){
     const theta=t*Math.PI*.55,a=i*TAU/16;return [Math.cos(a)*Math.sin(theta)*.745,Math.cos(theta)*.625,Math.sin(a)*Math.sin(theta)*.745];
   },.009,luminous,20);
   for(let i=0;i<4;i++){const a=i*TAU/4;ellipsoid(rig,[Math.cos(a)*.20,.04,Math.sin(a)*.20],[.16,.07,.14],luminous);}
+  joinTubes(rig,luminous);
   const tendrils=[];
   for(let i=0;i<14;i++){
     const a=i*TAU/14,length=1.25+(i%4)*.23,r=i%3===0?.22:.55;
-    const strand=curve(rig,t=>[Math.cos(a)*r+Math.sin(t*7+a)*.09*t,-.14-t*length,Math.sin(a)*r+Math.cos(t*8+a)*.06*t],i%3===0?.025:.010,luminous,32);
+    const strand=curve(rig,t=>[Math.cos(a)*r+Math.sin(t*7+a)*.09*t,-.14-t*length,Math.sin(a)*r+Math.cos(t*8+a)*.06*t],i%3===0?.035:.017,luminous,32);
     const original=strand.geometry.attributes.position.array.slice();tendrils.push({strand,original,a});
   }
   return {root,kind:'drift',update(t){
@@ -193,15 +231,33 @@ export function makeHabitat(random){
   }
   for(const [x,z,size,color]of [[6.3,-.8,1.3,'#c47d9f'],[4.9,1.7,.75,'#e19c75'],[-5,1.6,.85,'#b599cd'],[-7,-1,.7,'#74bdb3']]){
     const group=new THREE.Group();group.position.set(x,-4.1,z);group.scale.setScalar(size);root.add(group);
-    branch(group,[0,0,0],[0,1,0],.8,.075,5,material(color,{roughness:.75}));
+    const coral=material(color,{roughness:.75});
+    branch(group,[0,0,0],[0,1,0],.8,.075,5,coral);
+    joinTubes(group,coral);
     sway.push({mesh:group,phase:x,base:0});
   }
+  // Turquoise and rose plate corals form overlapping shelves on the outer reef.
+  // Instances share the same stone geometry even in the heaviest clusters.
+  const shelves=new THREE.InstancedMesh(sphere,material('#ffffff'),180);
+  const item=new THREE.Object3D(),tint=new THREE.Color();
+  for(let i=0;i<shelves.count;i++){
+    const side=i%2?1:-1, t=i*2.39996, r=.07*Math.sqrt(i%30);
+    const size=.19+random()*.29;
+    item.position.set(side*(3.74+1.58*Math.floor(i/60)+r*Math.cos(t)),-4.22+.033*(i%30),1.68+.77*Math.sin(t));
+    item.scale.set(size,.051,size*.88);
+    item.rotation.set(.27*Math.cos(t),t,.28*Math.sin(t));
+    item.updateMatrix();
+    shelves.setMatrixAt(i,item.matrix);
+    shelves.setColorAt(i,tint.set(['#e65f67','#369786','#f49062','#dfbd76','#96cc99','#bf629b'][Math.floor(i/30)]));
+  }
+  root.add(shelves);
   // Small anemones keep the center low and leave the swimming space open.
   const anemoneMat=material('#d49b7b',{roughness:.65});
   for(const [x,z]of [[-2.8,1.7],[3.1,2.2],[6.8,2]])for(let i=0;i<16;i++){
     const a=i*2.399,r=.12*Math.sqrt(i),h=.25+random()*.55;
     curve(root,t=>[x+Math.cos(a)*(r+t*.18),-4.18+t*h,z+Math.sin(a)*(r+t*.18)],.035,anemoneMat,10);
   }
+  joinTubes(root,anemoneMat);
   return {root,update(t){for(const s of sway)s.mesh.rotation.z=s.base+Math.sin(t*.45+s.phase)*.026;}};
 }
 

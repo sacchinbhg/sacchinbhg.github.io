@@ -2,17 +2,18 @@ import * as THREE from '../vendor/three/three.module.js';
 import {AsciiPass} from '../aquarium/ascii-pass.mjs';
 import {makeAquarium} from '../aquarium/aquarium.mjs';
 import {disposeTree} from '../aquarium/creatures.mjs';
-import {drawWorld, worlds} from './catalog.mjs';
+import {drawWorld, visitWorld, worlds} from './catalog.mjs';
 import {makeDiorama} from './diorama.mjs';
 
 export function startHomepage() {
   const get = id => document.getElementById(id);
   const stage = get('aquarium'), canvas = get('study-canvas'), profile = get('study-profile');
   const status = get('study-status'), motion = get('motion'), next = get('new-scene');
+  const caption = get('study-caption'), picker = get('worlds'), list = get('world-list');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const params = new URLSearchParams(location.search);
   // Earlier seeded previews always opened the aquarium.
-  const pinned = worlds.find(w => w.id === params.get('theme')) ??
+  let pinned = worlds.find(w => w.id === params.get('theme')) ??
     (!params.has('theme') && params.has('seed') ? worlds[0] : null);
   const storageKey = 'small-infinities-worlds-v1';
   let trail = [];
@@ -26,15 +27,24 @@ export function startHomepage() {
   let time = 0, last = 0, lastPaint = 0, accumulator = 0, raf = 0, lost = false;
   let yaw = 0, pitch = 0, targetYaw = 0, targetPitch = 0, pointer;
 
-  function select() {
-    theme = pinned;
+  function select(chosen) {
+    theme = chosen ?? pinned;
     if (!theme) {
       const choice = drawWorld(trail);
       trail = choice.trail;
-      try { sessionStorage.setItem(storageKey, JSON.stringify(trail)); } catch { /* Continue in memory. */ }
       theme = worlds.find(w => w.id === choice.id);
+    } else if (chosen && pinned) {
+      pinned = chosen;
+      const url = new URL(location.href);
+      url.searchParams.set('theme', chosen.id);
+      history.replaceState(history.state, '', url);
+    } else if (chosen) {
+      trail = visitWorld(trail, chosen.id);
     }
-    const seed = pinned && !generation ? Number(params.get('seed') || 82) >>> 0 : Math.floor(Math.random() * 2 ** 32);
+    if (!pinned) {
+      try { sessionStorage.setItem(storageKey, JSON.stringify(trail)); } catch { /* Continue in memory. */ }
+    }
+    const seed = pinned && (!generation || chosen) ? Number(params.get('seed') || 82) >>> 0 : Math.floor(Math.random() * 2 ** 32);
     if (artwork) disposeTree(artwork.scene);
     const options = {seed, generation, pixelRatio: renderer.getPixelRatio()};
     artwork = theme.id === 'aquarium' ? makeAquarium(options) : makeDiorama(theme.id, options);
@@ -50,7 +60,13 @@ export function startHomepage() {
     canvas.dataset.generation = String(generation);
     canvas.dataset.seed = String(seed);
     stage.dataset.theme = theme.id;
-    get('study-caption').textContent = theme.name;
+    caption.textContent = theme.name;
+    caption.setAttribute('aria-label', theme.name + '. Choose a world');
+    caption.disabled = false;
+    for (const button of list.children) {
+      if (button.value === theme.id) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    }
     stage.setAttribute('aria-label', theme.name + '. ' + theme.description + ' Drag or use arrow keys to look around. Home resets the view.');
     status.textContent = theme.name + '. ' + theme.description;
     next.textContent = pinned ? 'Reshuffle' : 'New world';
@@ -90,7 +106,7 @@ export function startHomepage() {
   }
 
   function schedule() {
-    if (!raf && !lost && !document.hidden) raf = requestAnimationFrame(frame);
+    if (!raf && !lost && !document.hidden && !picker.open) raf = requestAnimationFrame(frame);
   }
   function frame(now) {
     raf = 0;
@@ -120,7 +136,29 @@ export function startHomepage() {
   }
 
   motion.addEventListener('click', () => setPaused(!paused));
-  next.addEventListener('click', select);
+  next.addEventListener('click', () => select());
+  for (const world of [...worlds].sort((a,b) => a.name.localeCompare(b.name,'en'))) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.value = world.id;
+    button.textContent = world.name;
+    button.addEventListener('click', () => {
+      picker.close();
+      if (theme !== world) select(world);
+    });
+    list.append(button);
+  }
+  caption.addEventListener('click', () => {
+    cancelAnimationFrame(raf); raf = last = 0;
+    picker.showModal();
+    list.querySelector('[aria-current]').scrollIntoView({block:'nearest'});
+  });
+  picker.addEventListener('click', event => {
+    if (event.target !== picker) return;
+    const {left,right,top,bottom} = picker.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) picker.close();
+  });
+  picker.addEventListener('close', schedule);
   stage.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
     pointer = {id: e.pointerId, x: e.clientX, y: e.clientY, yaw: targetYaw, pitch: targetPitch};
@@ -150,6 +188,8 @@ export function startHomepage() {
   });
   canvas.addEventListener('webglcontextlost', e => {
     e.preventDefault(); lost = true; cancelAnimationFrame(raf); raf = 0;
+    if (picker.open) picker.close();
+    caption.disabled = true;
     get('fallback').hidden = false; document.querySelector('.study-controls').hidden = true;
     stage.dataset.state = 'fallback';
   });
