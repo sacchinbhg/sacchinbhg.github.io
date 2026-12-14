@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080a">
+  <title>Records — Sacchin Sundar</title>
+  <meta name="description" content="The vinyl records Sacchin Sundar owns, one second-hand record a month, each on an ASCII turntable with the stories behind it.">
+  <meta property="og:title" content="Records — Sacchin Sundar">
+  <meta property="og:description" content="A vinyl collection on an ASCII turntable.">
+  <link rel="icon" href="images/favicon/favicon.ico">
+  <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="landing.css?v=3">
+  <link rel="stylesheet" href="vinyl/vinyl.css?v=2">
+  <script type="module" src="vinyl/records-page.mjs?v=2"></script>
+</head>
+<body class="records">
+  <a class="skip-link" href="#notes">Skip to the liner notes</a>
+  <header class="records-nav">
+    <a class="records-home" href="index.html">Sacchin Sundar</a>
+    <nav aria-label="Main navigation"><a href="sangam.html">Sangam poetry &amp; art</a><a href="about.html">About</a></nav>
+  </header>
+
+  <main>
+    <section class="deck" id="deck" aria-label="Turntable">
+      <canvas id="deck-canvas" aria-hidden="true"></canvas>
+      <div class="now is-in" id="now">
+        <h1 id="title">Parachutes</h1>
+        <p class="artist" id="artist">Coldplay</p>
+        <p class="meta" id="meta"></p>
+        <p class="lede" id="lede"></p>
+        <div class="now-actions">
+          <button class="needle" id="needle" type="button" aria-pressed="true">Lift the needle</button>
+          <a class="to-notes" href="#notes">Liner notes</a>
+        </div>
+      </div>
+      <div class="crate-wrap">
+        <div class="shelf-intro">
+          <h2>My records</h2>
+          <p>Every record here is one I own. I started collecting with one rule: buy one second-hand record a month.</p>
+        </div>
+        <ol class="crate" id="crate" aria-label="Records in the collection"></ol>
+        <p class="crate-hint" aria-hidden="true">← → to flip</p>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" id="status"></p>
+    </section>
+
+    <section class="notes" id="notes" aria-labelledby="notes-title" tabindex="-1">
+      <figure class="cover">
+        <canvas id="art" aria-hidden="true"></canvas>
+        <figcaption id="art-note"></figcaption>
+      </figure>
+      <div class="liner">
+        <h2 id="notes-title">Parachutes</h2>
+        <p class="liner-artist" id="notes-artist"></p>
+        <dl class="facts" id="facts"></dl>
+        <h3 class="tracks-title">Tracklist</h3>
+        <ol class="tracks" id="tracks"></ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="records-footer"><span>One second-hand record a month, and counting.</span><a href="index.html">Small infinities</a></footer>
+</body>
+</html>
