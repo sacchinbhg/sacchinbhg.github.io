@@ -1,5 +1,6 @@
 export const worlds = [
   ['aquarium', 'Aquarium', 'A sea turtle, manta ray and jellyfish swim above a planted reef.'],
+  ['kurinji', 'Kurinji', 'Violet kurinji flowers sway in the mountain country of Sangam poetry.'],
   ['mars', 'Mars', 'A six-wheeled rover crosses iron-red ground beneath layered mesas.'],
   ['dinosaurs', 'Dinosaur valley', 'Long-necked dinosaurs browse among cycads while pterosaurs glide overhead.'],
   ['moon', 'Moon landing', 'A gold lunar lander stands among craters beneath a blue Earth.'],

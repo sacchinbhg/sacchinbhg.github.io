@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f">
+  <title>Research — Sacchin Sundar</title>
+  <meta name="description" content="Selected papers and projects by Sacchin Sundar on robot learning, underwater mapping and 3D reconstruction.">
+  <meta property="og:title" content="Research — Sacchin Sundar">
+  <meta property="og:description" content="Selected papers and projects by Sacchin Sundar on robot learning, underwater mapping and 3D reconstruction.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sacchinbhg.github.io/research.html">
+  <meta property="og:image" content="https://sacchinbhg.github.io/images/share/research.jpg">
+  <meta property="og:image:alt" content="Research — Sacchin Sundar">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon/fish.svg">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="research.css">
+  <script type="module" src="experiments.mjs"></script>
+  <script defer src="research.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to papers</a>
+  <div class="about-shell">
+    <header class="about-nav">
+      <a href="index.html">Sacchin Sundar</a>
+      <nav aria-label="Main navigation"><a href="mailto:sacchin@umich.edu">Email</a><a href="vinyl.html">Records</a><a href="about.html">About</a></nav>
+    </header>
+    <main id="main">
+      <header class="intro">
+        <div>
+          <h1>Research</h1>
+          <a href="https://scholar.google.com/citations?user=UW1Hsd8AAAAJ&amp;hl=en">Google Scholar</a>
+        </div>
+        <svg viewBox="0 0 560 180" data-plot="survey" aria-hidden="true"></svg>
+      </header>
+      <article>
+        <figure>
+          <a class="enlarge" href="images/research/scout.png" aria-label="Enlarge SCOUT figure">
+            <img src="images/research/scout.png" width="2594" height="1054" alt="SCOUT overview of critic-guided action refinement for a vision-language-action policy">
+          </a>
+          <details id="scout">
+            <summary>Explore action refinement</summary>
+            <svg viewBox="0 0 360 174" aria-label="Candidate paths from one reference action to possible corrections" role="img"></svg>
+            <label>Critic weighting <input type="range" min="0" max="100" value="54"></label>
+            <p>During training, the critic gives promising corrections more weight. Move the slider to see which paths stand out. These are illustrative paths, not robot logs.</p>
+          </details>
+        </figure>
+        <div>
+          <h2><a href="https://www.danielhou.me/post/research/scout.pdf">SCOUT: Critic-Guided Schrödinger Transport for Online VLA Refinement</a></h2>
+          <p class="venue">Submitted to ICLR 2027</p>
+          <p><strong>Sacchin Sundar*</strong>, Huaidian Hou*, Dong Sun, Yaoru Liu, Siyuan Ji, Junshan Zhang</p>
+          <small>* Equal contribution</small>
+          <p class="links"><a href="https://www.danielhou.me/post/research/scout.pdf">Paper (PDF)</a><a href="https://scout-vla.github.io/">Project website</a></p>
+        </div>
+      </article>
+      <article>
+        <figure>
+          <video controls muted playsinline loop preload="metadata" width="480" height="270" poster="images/beliefs/stereo.jpg" src="images/beliefs/stereo.mp4" aria-label="Underwater boiler footage alongside its stereo disparity map"></video>
+          <details id="compare">
+            <summary>Compare footage and disparity</summary>
+            <div class="wipe"><img src="images/research/disp.gif" width="480" height="270" alt="Boiler stereo disparity">
+              <img src="images/research/rgb.gif" width="480" height="270" alt="Underwater camera view of the same boiler">
+              <input type="range" aria-label="Camera share of comparison" value="50">
+            </div>
+            <p>Drag the divider. The camera view gives way to a disparity map, where larger stereo shifts indicate nearer surfaces.</p>
+          </details>
+        </figure>
+        <div>
+          <h2><a href="https://umfieldrobotics.github.io/SurfSLAM/">SurfSLAM: Sim-to-Real Underwater Stereo Reconstruction For Real-Time SLAM</a></h2>
+          <p class="venue">IEEE Transactions on Field Robotics · Accepted</p>
+          <p>Onur Bagoren*, Seth Isaacson*, <strong>Sacchin Sundar</strong>, Yung-Ching Sun, Anja Sheppard, Haoyu Ma, Abrar Shariff, Ram Vasudevan, Katherine A. Skinner</p>
+          <small>* Equal contribution</small>
+          <p class="links"><a href="https://arxiv.org/pdf/2601.10814">Paper (PDF)</a><a href="https://arxiv.org/abs/2601.10814">arXiv</a><a href="https://umfieldrobotics.github.io/SurfSLAM/">Project website</a></p>
+        </div>
+      </article>
+      <article>
+        <figure>
+          <a class="enlarge" href="images/research/shipwreck.jpeg" aria-label="Enlarge sidescan sonar image of a shipwreck">
+            <img class="sonar" src="images/research/shipwreck.jpeg" width="1000" height="551" alt="An amber sidescan sonar image of a shipwreck casting long shadows on the seafloor">
+          </a>
+          <details id="relief">
+            <summary>Turn the D.M. Wilson wreck in 3D</summary>
+            <canvas aria-label="Estimated seafloor relief around the D.M. Wilson shipwreck"></canvas>
+            <label>Rotation <input type="range" min="-180" max="180" value="-22"></label>
+            <p>Drag to rotate. This approximate model uses colors sampled from our prediction in <a href="https://arxiv.org/pdf/2611.33118#page=6">Figure 7</a>. Vertical relief is exaggerated 6×.</p>
+          </details>
+        </figure>
+        <div>
+          <h2><a href="https://arxiv.org/pdf/2611.33118">Neural Implicit Representation for Bathymetry Estimation using Sidescan Sonar Imagery</a></h2>
+          <p class="venue">IEEE OCEANS 2026 · Monterey</p>
+          <p>Tianxiang Lin, <strong>Sacchin Sundar</strong>, Fenghao Liu, Onur Bagoren, Katherine A. Skinner</p>
+          <p class="links"><a href="https://arxiv.org/pdf/2611.33118">Paper (PDF)</a><a href="https://arxiv.org/abs/2611.33118">arXiv</a></p>
+        </div>
+      </article>
+      <section>
+        <h2>Course projects <em>2025</em></h2>
+        <h3><a href="images/NSGR/NSGR.pdf">NSGR: Neuro Symbolic Grounding in Gaussian Representations <small>PDF</small></a></h3>
+        <p><strong>Sacchin Sundar</strong>, Anandi Arora, Michael Tanner</p>
+        <h3><a href="images/Deep_Rob_Final_Report.pdf">BAGS: Bundle-Adjusting Gaussian Splatting for Object-Centric 3D Reconstruction <small>PDF</small></a></h3>
+        <p><strong>Sacchin Sundar</strong>, Ruben Fonseca</p>
+      </section>
+      <section id="accidents">
+        <h2>Happy accidents</h2>
+        <p>Sometimes my research produces results that are scientifically useless and visually rather lovely.</p>
+        <div class="collection">
+          <a class="enlarge" href="siren_art/siren_1.png"><img loading="lazy" width="512" height="512" src="siren_art/siren_1.png" alt="SIREN experiment 1 of 6"></a>
+          <a class="enlarge" href="siren_art/siren_2.png"><img loading="lazy" width="512" height="512" src="siren_art/siren_2.png" alt="SIREN experiment 2 of 6"></a>
+          <a class="enlarge" href="siren_art/siren_3.png"><img loading="lazy" width="512" height="512" src="siren_art/siren_3.png" alt="SIREN experiment 3 of 6"></a>
+          <a class="enlarge" href="siren_art/siren_4.png"><img loading="lazy" width="512" height="512" src="siren_art/siren_4.png" alt="SIREN experiment 4 of 6"></a>
+          <a class="enlarge" href="siren_art/siren_5.png"><img loading="lazy" width="512" height="512" src="siren_art/siren_5.png" alt="SIREN experiment 5 of 6"></a>
+          <a class="enlarge" href="siren_art/siren_6.png"><img loading="lazy" width="512" height="512" src="siren_art/siren_6.png" alt="SIREN experiment 6 of 6"></a>
+        </div>
+      </section>
+    </main>
+    <footer class="about-footer"><a href="index.html">Home</a><a href="sangam.html">Sangam poetry &amp; art</a><a href="about.html#beliefs">My Beliefs</a></footer>
+  </div>
+  <dialog aria-label="Enlarged research figure">
+    <form method="dialog"><a href="images/research/bath.png" hidden>View Figure 1 from the paper</a><button autofocus>Close</button></form>
+    <div></div>
+  </dialog>
+</body>
+</html>

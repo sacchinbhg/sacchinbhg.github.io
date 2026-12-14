@@ -8,7 +8,7 @@ import {rng} from '../models/geometry.mjs';
 test('shuffle visits every world once per cycle and changes at the boundary', () => {
   const random = rng(812);
   const ids = worlds.map(world => world.id);
-  assert.equal(ids.length, 33);
+  assert.equal(ids.length, 34);
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(new Set(worlds.map(w => w.name)).size, ids.length);
   assert.ok(worlds.every(w => w.description && w.name && /^[a-z]+$/.test(w.id)));

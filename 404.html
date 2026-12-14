@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lost at sea — Sacchin Sundar</title>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/landing.css">
+  <link rel="icon" href="/images/favicon/fish.svg">
+  <style>
+    body { background:#07161c; text-align:center; display:grid; place-items:center; min-height:100svh; }
+    h1 { font-size:clamp(56px,10vw,110px); }
+    p { margin:1rem 0; }
+    button { color:#98e4cc; font:24px monospace; padding:22px; transition:transform .5s; }
+    nav { display:flex; justify-content:center; gap:24px; }
+    @media(prefers-reduced-motion:reduce){button {transition:none}}
+  </style>
+</head>
+<body>
+  <main>
+    <p>404</p>
+    <h1>Lost at sea.</h1>
+    <button aria-label="Ask the fish for directions">&gt;&lt;(((°&gt;</button>
+    <p aria-live="polite">Try asking the fish for directions.</p>
+    <nav><a href="/index.html">Home</a><a href="/research.html">Research</a><a href="/about.html">About</a></nav>
+  </main>
+  <script>
+    const fish = document.querySelector('button');
+    const replies = ['Left at the reef, then straight home.', 'I usually follow the current.', 'You could always try the aquarium.'];
+    let i = 0;
+    fish.onclick = () => {
+      fish.nextElementSibling.textContent = replies[i++ % replies.length];
+      fish.style.transform = i%2 ? 'translateX(-18vw) scaleX(-1)' : 'translateX(18vw)';
+    };
+  </script>
+</body>
+</html>

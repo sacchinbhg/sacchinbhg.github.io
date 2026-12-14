@@ -6,10 +6,17 @@
   <meta name="theme-color" content="#10110f">
   <title>About — Sacchin Sundar</title>
   <meta name="description" content="Robotics researcher and generative artist from Madurai.">
-  <link rel="icon" href="images/favicon/favicon.ico">
+  <meta property="og:title" content="About — Sacchin Sundar">
+  <meta property="og:description" content="Robotics researcher and generative artist from Madurai.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sacchinbhg.github.io/about.html">
+  <meta property="og:image" content="https://sacchinbhg.github.io/images/share/about.jpg">
+  <meta property="og:image:alt" content="About — Sacchin Sundar">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon/fish.svg">
   <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
-  <link rel="stylesheet" href="landing.css?v=3">
+  <link rel="stylesheet" href="landing.css?v=4">
   <link rel="stylesheet" href="beliefs.css?v=2">
   <script type="module" src="places.mjs"></script>
   <script defer src="beliefs.js?v=2"></script>
@@ -17,12 +24,12 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="about-shell">
-    <header class="about-nav"><a href="index.html">Home</a><nav aria-label="Main navigation"><a href="#beliefs">My Beliefs</a><a href="mailto:sacchin@umich.edu">Email</a></nav></header>
+    <header class="about-nav"><a href="index.html">Home</a><nav aria-label="Main navigation"><a href="research.html">Research</a><a href="#beliefs">My Beliefs</a><a href="mailto:sacchin@umich.edu">Email</a></nav></header>
     <main id="main">
       <div class="about-content">
         <video class="about-portrait" src="images/SacchinSundar.mp4" poster="images/portrait-poster.jpg" width="250" height="330" autoplay muted loop playsinline aria-label="A portrait of Sacchin Sundar in New York that forms out of noise."></video>
         <div class="about-copy">
-          <h1>A little about me.</h1>
+          <h1><span lang="ta" class="greeting">வணக்கம்</span></h1>
           <p>I’m Sacchin, a robotics researcher and generative artist.</p>
           <p class="places"><span class="places__static">I’ve lived in Delhi, Chennai and Ann Arbor. Currently in the Bay Area.</span><span class="lead-cycle" aria-hidden="true"><span class="lead is-on" data-lead="lived">I’ve lived in</span><span class="lead" data-lead="now">Currently in</span></span><span class="place-cycle" aria-hidden="true">
               <span class="place" data-place="delhi" data-lead="lived"><span class="place__name">Delhi</span><svg class="place__mark" viewBox="0 0 48 48"><path pathLength="1" d="M6 44H42M10 44V14H38V44M17 44V27A7 7 0 0 1 31 27V44M8 14H40M12 14V10H36V14M20 10Q24 5 28 10M24 7V4"/></svg><span class="place__native" lang="hi">दिल्ली</span></span>
@@ -32,7 +39,7 @@
             </span></p>
           <p>I build learning systems for physical robots. Currently, I’m a Member of Technical Staff at a stealth startup. I completed my master’s at the University of Michigan, working on underwater perception and SLAM.</p>
           <p>Away from robots, I make art rooted in Tamil landscapes, temple murals, and the places I call home.</p>
-          <nav class="about-socials" aria-label="Find me elsewhere"><a id="scholar" href="https://scholar.google.com/citations?user=UW1Hsd8AAAAJ&amp;hl=en">Google Scholar</a><a href="https://x.com/sacchin_robots" rel="me">Twitter / X</a><a href="https://github.com/sacchinbhg">GitHub</a><a href="https://www.linkedin.com/in/sacchin-ganesh-sundar/">LinkedIn</a><a href="https://substack.com/@latentgaussian">Writing</a></nav>
+          <nav class="about-socials" aria-label="Find me elsewhere"><a id="scholar" href="https://scholar.google.com/citations?user=UW1Hsd8AAAAJ&amp;hl=en">Google Scholar</a><a href="https://x.com/sacchin_robots" rel="me">Twitter / X</a><a href="https://github.com/sacchinbhg">GitHub</a><a href="https://www.linkedin.com/in/sacchin-ganesh-sundar/">LinkedIn</a><a href="https://substack.com/@latentgaussian">Essays on Substack</a></nav>
         </div>
       </div>
       <section class="beliefs" id="beliefs" aria-labelledby="beliefs-title" tabindex="-1">
@@ -88,7 +95,7 @@
           </div>
           <figure>
             <video muted loop playsinline preload="none" poster="images/beliefs/stereo.jpg" src="images/beliefs/stereo.mp4" aria-label="A moving split view of an underwater boiler and the corresponding stereo disparity map."></video>
-            <figcaption><span>Underwater footage and contrast-enhanced disparity. Adapted from <a href="https://umfieldrobotics.github.io/SurfSLAM/">SurfSLAM</a>, Bagoren, Isaacson et al. <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></span></figcaption>
+            <figcaption><span>Underwater stereo reconstruction from our work on <a href="https://umfieldrobotics.github.io/SurfSLAM/">SurfSLAM</a>.</span></figcaption>
           </figure>
           <div class="belief-story">
             <p>Once I’d seen what a robot could learn, I was quite happy to leave more and more to the data. Then I got to Michigan and found myself back underwater, working on perception again.</p>
@@ -147,7 +154,7 @@
         </article>
       </section>
     </main>
-    <footer class="about-footer"><span>A little of Madurai, wherever I am.</span><a href="sangam.html">Sangam poetry &amp; art</a></footer>
+    <footer class="about-footer"><span><a href="vinyl.html">Records</a></span><a href="sangam.html">Sangam poetry &amp; art</a></footer>
   </div>
 </body>
 </html>

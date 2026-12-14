@@ -106,3 +106,13 @@ img { display: block; max-width: 100%; }
 .lead-cycle { display: none; }
 .lead { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transition: opacity .45s cubic-bezier(.22,1,.36,1); }
 .lead.is-on { opacity: 1; }
+
+@media (max-width: 420px) {
+  .about-nav, .about-nav nav { gap: 12px; flex-wrap: wrap; }
+}
+.greeting { font: 400 .79em/1.4 'Noto Serif Tamil', serif; color: var(--accent); }
+.study-profile p { font-size: 14px; margin-top: 10px; color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: .22s; }
+}
