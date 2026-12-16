@@ -27,8 +27,8 @@ function discTexture(record) {
   g.fillStyle = col.paper; g.beginPath(); g.arc(m, m, lr, 0, TAU); g.fill();
   g.strokeStyle = col.ring; g.lineWidth = lr * .07; g.beginPath(); g.arc(m, m, lr * .86, 0, TAU); g.stroke();
   g.fillStyle = col.ink; g.textAlign = 'center';
-  g.font = `600 ${lr * .26}px Georgia, serif`; g.fillText(record.title.toUpperCase(), m, m - lr * .42);
-  g.font = `500 ${lr * .17}px Georgia, serif`; g.fillText(record.artist, m, m + lr * .58);
+  g.font = `600 ${lr * .26}px Georgia, serif`; g.fillText(record.title.toUpperCase(), m, m - lr * .42, lr * 1.32);
+  g.font = `500 ${lr * .17}px Georgia, serif`; g.fillText(record.artist, m, m + lr * .58, lr * 1.2);
   // an off-centre mark so the spin reads in type
   g.fillStyle = col.ring; g.beginPath(); g.arc(m + lr * .55, m, lr * .1, 0, TAU); g.fill();
   g.fillStyle = '#0b0b0c'; g.beginPath(); g.arc(m, m, lr * .07, 0, TAU); g.fill();
@@ -94,12 +94,20 @@ export function createDeck() {
   const recordHolder = new THREE.Group(); recordHolder.position.y = .255; deck.add(recordHolder);
   const discGeo = new THREE.CircleGeometry(RECORD_R, 160); discGeo.rotateX(-Math.PI / 2);
   const edgeGeo = new THREE.CylinderGeometry(RECORD_R, RECORD_R, .03, 160, 1, true);
-  let disc = null;
   const spindle = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .32, 16), mat('#d8d8d4', {metalness: .9, roughness: .2}));
   spindle.position.y = .3; deck.add(spindle);
   const sheen = new THREE.Mesh(new THREE.CircleGeometry(1.9, 96).rotateX(-Math.PI / 2),
     new THREE.MeshBasicMaterial({map: sheenTexture(), transparent: true, opacity: .45, depthWrite: false, blending: THREE.AdditiveBlending}));
   sheen.position.y = .275; deck.add(sheen);
+
+  // Share geometry across the collection and release each outgoing label.
+  function removeDisc(group) {
+    recordHolder.remove(group);
+    for (const {material} of group.children) {
+      material.map?.dispose();
+      material.dispose();
+    }
+  }
 
   function makeDisc(record) {
     const group = new THREE.Group();
@@ -133,16 +141,18 @@ export function createDeck() {
   const tween = (dur, fn, done) => tweens.push({t: 0, dur, fn, done});
 
   function load(record, animate) {
+    // Finish an interrupted swap before another arrow press starts the next.
+    for (const tw of tweens.splice(0)) { tw.fn(1); tw.done?.(); }
     const next = makeDisc(record);
     total = record.tracks.reduce((s, [, t]) => s + seconds(t), 0);
     playhead = 0;
     if (!animate || !current) {
-      if (current) recordHolder.remove(current);
+      if (current) removeDisc(current);
       current = next; recordHolder.add(next); return;
     }
     const old = current; current = next;
     next.position.set(-7.5, .9, 0); recordHolder.add(next);
-    tween(.55, k => { old.position.set(k * 7.5, Math.sin(k * Math.PI) * .9, 0); }, () => { recordHolder.remove(old); });
+    tween(.55, k => { old.position.set(k * 7.5, Math.sin(k * Math.PI) * .9, 0); }, () => removeDisc(old));
     tween(.75, k => { const e = 1 - Math.pow(1 - k, 3); next.position.set(-7.5 * (1 - e), .9 * (1 - e), 0); });
   }
 

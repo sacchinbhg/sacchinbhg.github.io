@@ -1,8 +1,10 @@
 // The crate. Add a record by appending an entry: facts come from the album's
 // liner credits and public reporting; `art` names a cover drawing in covers.mjs.
+// Previews reference the one-based track number here and Deezer’s public track ID.
 export const records = [
   {
     id: 'parachutes',
+    preview: {track: 5, deezer: 3128096},
     title: 'Parachutes',
     artist: 'Coldplay',
     year: 2000,
@@ -25,6 +27,7 @@ export const records = [
   },
   {
     id: 'another-one',
+    preview: {track: 3, deezer: 4157670802},
     title: 'Another One',
     artist: 'Mac DeMarco',
     year: 2015,
@@ -47,6 +50,7 @@ export const records = [
   },
   {
     id: 'midnight-cruisin',
+    preview: {track: 4, deezer: 1262562852},
     title: 'Midnight Cruisin’',
     artist: 'Kingo Hamada',
     year: 1982,
@@ -69,6 +73,7 @@ export const records = [
   },
   {
     id: 'jubilee',
+    preview: {track: 2, deezer: 1257797152},
     title: 'Jubilee',
     artist: 'Japanese Breakfast',
     year: 2021,
@@ -91,6 +96,7 @@ export const records = [
   },
   {
     id: 'piss-in-the-wind',
+    preview: {track: 1, deezer: 3838543431},
     title: 'Piss in the Wind',
     artist: 'Joji',
     year: 2026,
@@ -115,6 +121,7 @@ export const records = [
   },
   {
     id: 'son-of-spergy',
+    preview: {track: 6, deezer: 3612800442},
     title: 'Son of Spergy',
     artist: 'Daniel Caesar',
     year: 2025,
@@ -133,6 +140,203 @@ export const records = [
       ['Family on the record', 'His father sings on “Baby Blue” and preaches at the end of it. His brother Zachary appears on “No More Loving”.'],
       ['Around the world', 'Recorded over several years in Paris, at Electric Lady in New York, Westlake in Los Angeles, GoldenEye in Jamaica, Real World in Bath, Santorini and Toronto.'],
       ['Company', 'Bon Iver, Sampha, Yebba and Blood Orange all appear. It opened at number four on the Billboard 200, his first top-ten debut in the US.']
+    ]
+  },
+  {
+    id: 'miss-dong',
+    preview: {track: 4, deezer: 135564184},
+    title: 'Miss Dong',
+    artist: 'Song Dongye',
+    edition: 'Greatest Hits',
+    format: '12″ LP',
+    rpm: '33⅓',
+    art: 'courtyard',
+    artNote: '宋冬野《董小姐》 — A guitar under a tree by the courtyard gate.',
+    label_colors: {paper: '#813c39', ink: '#f8e8c5', ring: '#cc9b72'},
+    lede: 'Song Dongye wrote “董小姐” about a friend of his. I got the record from a friend of mine.',
+    // Track order from the 12″ LP listings on Ruten (22641881230759, 22624880039802).
+    trackNote: 'Times are from the original digital releases.',
+    tracks: [
+      ['郭源潮', '7:25'], ['安和桥', '4:10'], ['斑马，斑马', '4:13'], ['董小姐', '5:10'], ['莉莉安', '4:12'],
+      ['关忆北', '4:55'], ['卡比巴拉的海', '4:24'], ['空港曲', '5:00'], ['连衣裙', '5:10'], ['鸽子', '4:04']
+    ],
+    facts: [
+      ['My copy', 'My Chinese friend Yaoru gave me this one. It’s the first vinyl record anyone’s ever given me.'],
+      ['Miss Dong', 'Dong was a photographer. Song Dongye went to pick up some photos she’d taken of him and the two got talking on a walk near Beijing’s Drum Tower. He wrote the song in May 2012.'],
+      ['A cover', 'In June 2013, a contestant called Zuo Li sang “董小姐” on the TV show Super Boy. A lot of people first heard Song Dongye’s song in somebody else’s voice.'],
+      ['On this LP', 'Eight of these ten Mandarin folk songs are on his 2013 album 安和桥北. The other two, “郭源潮” and “空港曲”, came out as singles in 2017.']
+    ]
+  },
+  {
+    // https://pitchfork.com/features/interview/9595-true-myth-a-conversation-with-sufjan-stevens/
+    id: 'carrie-and-lowell',
+    preview: {track: 2, deezer: 96861532},
+    title: 'Carrie & Lowell',
+    artist: 'Sufjan Stevens',
+    year: 2015,
+    label: 'Asthmatic Kitty',
+    rpm: '33⅓',
+    art: 'oregon',
+    artNote: 'Three summers in Oregon, framed like a family Polaroid.',
+    label_colors: {paper: '#e6ce98', ink: '#35241b', ring: '#90542f'},
+    lede: 'A record named after his mother and stepfather, full of the places they took him as a child.',
+    tracks: [
+      ['Death with Dignity', '3:59'], ['Should Have Known Better', '5:05'], ['All of Me Wants All of You', '3:41'],
+      ['Drawn to the Blood', '3:16'], ['Fourth of July', '4:38'], ['The Only Thing', '4:41'], ['Carrie & Lowell', '3:14'],
+      ['Eugene', '2:26'], ['John My Beloved', '5:06'], ['No Shade in the Shadow of the Cross', '2:38'], ['Blue Bucket of Gold', '4:43']
+    ],
+    facts: [
+      ['Three summers', 'Stevens grew up in Michigan. Between the ages of five and eight he spent three summers with Carrie and Lowell in Oregon. One of the places that made it into a song title was Eugene.'],
+      ['Lowell', 'Lowell Brams stayed in touch with the family long after he and Carrie divorced. By the time this record came out he was running Asthmatic Kitty, the label that released it.'],
+      ['Room tone', 'Stevens recorded parts of the album alone in his office one summer. Listen closely and you can hear the little air conditioner running behind him.'],
+      ['Ten years later', 'The anniversary pressing includes an early take of “Mystery of Love”. It started here, with just a guitar and a voice, years before he recorded it again for Call Me by Your Name.']
+    ]
+  },
+  {
+    // https://botanicalhouse.bandcamp.com/album/for-lovers-2004
+    // https://kumomi.org/2020/04/26/lamp-koibito-e-interviews-liner-notes-2004/
+    id: 'for-lovers',
+    preview: {track: 3, deezer: 797359162},
+    title: 'For Lovers',
+    artist: 'Lamp',
+    year: 2004,
+    label: 'Motel Bleu',
+    rpm: '33⅓',
+    art: 'lastTrain',
+    artNote: 'A rainy train window for “Last Train at 25 O’Clock”.',
+    label_colors: {paper: '#91b9ae', ink: '#17332d', ring: '#f6e4ad'},
+    lede: 'Eight songs about love. The first is over in a minute and fifteen seconds.',
+    tracks: [
+      ['恋人へ', '1:15'], ['ひろがるなみだ', '4:34'], ['最終列車は25時', '4:23'], ['日曜日のお別れ', '5:06'],
+      ['明日になれば僕は', '3:51'], ['雨のメッセージ', '5:26'], ['愛の言葉', '3:46'], ['恋は月の蔭に', '5:09']
+    ],
+    facts: [
+      ['恋人へ', 'Lamp released their second album on February 11, 2004. The English title is also the name of the short opening song, “For Lovers”.'],
+      ['One more hour', 'The third track is “Last Train at 25 O’Clock”. One in the morning, if you’re still counting the hours of the day before.'],
+      ['Her words', 'Taiyo Someya gave Kaori Sakakibara a draft of “Out on Sunny Sunday”. She kept the outline, changed the point of view and rewrote the story in her own words.'],
+      ['Twenty years', 'Lamp sold the first vinyl pressing at their shows in 2024. A black vinyl edition reached shops in March 2025.']
+    ]
+  },
+  {
+    // https://www.fishmans.jp/discography/detail.php?genre=disc&id=10
+    // https://musicbrainz.org/release/1fc167e1-7c11-438f-a9c1-9dcb5c4bd72e
+    id: 'long-season',
+    preview: {track: 1, deezer: 536689782},
+    title: 'Long Season',
+    artist: 'Fishmans',
+    year: 1996,
+    label: 'Polydor',
+    rpm: '33⅓',
+    art: 'forest',
+    artNote: 'A clearing in the woods, after the green of the sleeve.',
+    label_colors: {paper: '#84aa49', ink: '#162409', ring: '#d6db9e'},
+    lede: 'One song long enough that you have to get up halfway through and turn the record over.',
+    tracks: [['Long Season', '35:16']],
+    trackNote: 'The LP splits the suite after the third of its five parts.',
+    facts: [
+      ['Season', 'Fishmans already had a six-minute single called “Season”. They took it back into the studio and came out with a whole album built around it.'],
+      ['Across Tokyo', 'Shinji Sato had just got his driver’s licence. One of the first images in the song is a drive clear across Tokyo.'],
+      ['The opening', 'First there’s a splash. Then the bass settles into place and the piano starts going round and round. Listen for the little music box that comes in later.'],
+      ['The voices', 'Sato sings the lead. Among the voices that come in behind him is the Japanese singer UA.']
+    ]
+  },
+  {
+    // https://radiohead.bandcamp.com/album/in-rainbows
+    id: 'in-rainbows',
+    preview: {track: 4, deezer: 138546809},
+    title: 'In Rainbows',
+    artist: 'Radiohead',
+    year: 2007,
+    label: 'XL Recordings',
+    rpm: '33⅓',
+    art: 'spectrum',
+    artNote: 'An arc of red, yellow and blue scattering across black.',
+    label_colors: {paper: '#eb5828', ink: '#180e12', ring: '#67b6d7'},
+    lede: 'On October 10, 2007, Radiohead put the album on their website and left the price up to you.',
+    tracks: [
+      ['15 Step', '3:57'], ['Bodysnatchers', '4:02'], ['Nude', '4:15'], ['Weird Fishes/Arpeggi', '5:18'], ['All I Need', '3:48'],
+      ['Faust Arp', '2:09'], ['Reckoner', '4:50'], ['House of Cards', '5:28'], ['Jigsaw Falling into Place', '4:08'], ['Videotape', '4:39']
+    ],
+    facts: [
+      ['Count to five', 'Try counting along to the opening of “15 Step”. The beat comes round again after five. The children cheering on the track were recorded at the Matrix Arts Centre in Oxfordshire.'],
+      ['The sleeve', 'Stanley Donwood threw wax at paper and put prints through acid baths. One of his reference points for the artwork was NASA’s photography of space.'],
+      ['On vinyl', 'The first box set spread these ten songs across two 45 rpm records. The standard LP fits them on one, with “Faust Arp” opening the second side.'],
+      ['In pieces', 'Radiohead released the individual parts of “Nude” and “Reckoner” for people to remix. You could listen to the results on the band’s website.']
+    ]
+  },
+  {
+    // https://cocteautwins.com/heaven-or-las-vegas.html
+    id: 'heaven-or-las-vegas',
+    preview: {track: 5, deezer: 942505},
+    title: 'Heaven or Las Vegas',
+    artist: 'Cocteau Twins',
+    year: 1990,
+    label: '4AD',
+    rpm: '33⅓',
+    art: 'ribbons',
+    artNote: 'Long trails of light in pink and amber, after the sleeve.',
+    label_colors: {paper: '#ae2458', ink: '#ffeacc', ring: '#f59961'},
+    lede: 'Elizabeth Fraser, Robin Guthrie and Simon Raymonde made this record in their own studio in London.',
+    tracks: [
+      ['Cherry-Coloured Funk', '3:13'], ['Pitch the Baby', '3:17'], ['Iceblink Luck', '3:18'], ['Fifty-Fifty Clown', '3:16'],
+      ['Heaven or Las Vegas', '4:57'], ['I Wear Your Ring', '3:41'], ['Fotzepolitic', '3:31'], ['Wolf in the Breast', '3:32'],
+      ['Road, River and Rail', '3:22'], ['Frou-Frou Foxes in Midsummer Fires', '5:37']
+    ],
+    facts: [
+      ['September Sound', 'The band wrote, recorded and produced the album at September Sound. It came out in September too, on the 17th.'],
+      ['The sleeve', 'Paul West designed the cover around a photograph by Andy Rumball. The colour runs right through the lettering.'],
+      ['Iceblink Luck', 'The first single reached number 38 in the UK. The album got all the way to number seven.'],
+      ['Twenty-two years', 'In 2012 Fraser returned to three of these songs at her own Meltdown festival. She gave “Cherry-Coloured Funk”, “Pitch the Baby” and the closing track new arrangements.']
+    ]
+  },
+  {
+    // https://en.wikipedia.org/wiki/Grace_(Jeff_Buckley_album)
+    id: 'grace',
+    preview: {track: 7, deezer: 108733466},
+    title: 'Grace',
+    artist: 'Jeff Buckley',
+    year: 1994,
+    label: 'Columbia',
+    rpm: '33⅓',
+    art: 'microphone',
+    artNote: 'A silver microphone caught in the stage lights.',
+    label_colors: {paper: '#7e241d', ink: '#ffe6b1', ring: '#ca9269'},
+    lede: 'The song Jeff Buckley was listening to when the cover photo was taken is the last one on the record.',
+    tracks: [
+      ['Mojo Pin', '5:42'], ['Grace', '5:22'], ['Last Goodbye', '4:35'], ['Lilac Wine', '4:32'], ['So Real', '4:43'],
+      ['Hallelujah', '6:53'], ['Lover, You Should’ve Come Over', '6:43'], ['Corpus Christi Carol', '2:56'],
+      ['Eternal Life', '4:52'], ['Dream Brother', '5:26']
+    ],
+    facts: [
+      ['Dream Brother', 'Merri Cyr took the photograph while Buckley listened to a playback of “Dream Brother”. He’d found the sequinned jacket in a thrift shop.'],
+      ['The first two', 'Buckley wrote both “Mojo Pin” and “Grace” with guitarist Gary Lucas. They’d played the songs together in Lucas’s band Gods and Monsters.'],
+      ['Woodstock', 'Andy Wallace produced, engineered and mixed the record. They recorded most of it at Bearsville Studios in Woodstock, New York.'],
+      ['Hallelujah', 'Leonard Cohen wrote it. John Cale recorded his own version in 1991, and it was Cale’s arrangement that Buckley worked from.']
+    ]
+  },
+  {
+    // https://www.theguardian.com/culture/2016/may/31/how-we-made-moon-safari-air-jean-benoit-dunckel-nicolas-godin-interview
+    id: 'moon-safari',
+    preview: {track: 1, deezer: 41296681},
+    title: 'Moon Safari',
+    artist: 'Air',
+    year: 1998,
+    label: 'Source',
+    rpm: '33⅓',
+    art: 'moon',
+    artNote: 'A small moon rising over a sea of clouds.',
+    label_colors: {paper: '#93c7e1', ink: '#15264c', ring: '#ffdd85'},
+    lede: 'Jean-Benoît Dunckel had studied astrophysics. He got the other half of the album title from reading Ray Bradbury.',
+    tracks: [
+      ['La Femme d’argent', '7:08'], ['Sexy Boy', '4:57'], ['All I Need', '4:28'], ['Kelly Watch the Stars', '3:44'],
+      ['Talisman', '4:16'], ['Remember', '2:34'], ['You Make It Easy', '4:00'], ['Ce matin-là', '3:38'],
+      ['New Star in the Sky', '5:38'], ['Le Voyage de Pénélope', '3:10']
+    ],
+    facts: [
+      ['Safari', 'Dunckel remembered a Ray Bradbury story in which people travel back in time to see dinosaurs. He liked the word “safari” and kept it for the record.'],
+      ['A borrowed bass', 'Nicolas Godin borrowed a Höfner bass from the sixties and plugged it into his guitar amp. He played a riff for Dunckel, who came up with the words “Sexy Boy” on the spot.'],
+      ['Abbey Road', 'When Air went to London to record the strings, they were too shy to talk to the orchestra. Arranger David Whitaker took them home to the countryside and they talked about Rachmaninoff.'],
+      ['Kelly', 'Godin had a favourite character on Charlie’s Angels. That’s the Kelly in “Kelly Watch the Stars”.']
     ]
   }
 ];
