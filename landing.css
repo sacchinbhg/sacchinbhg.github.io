@@ -116,3 +116,6 @@ img { display: block; max-width: 100%; }
   @view-transition { navigation: auto; }
   ::view-transition-group(root) { animation-duration: .22s; }
 }
+.film-failure { display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; font-size:14px; color:var(--muted); }
+.film-failure button { min-height:44px; color:var(--accent); text-decoration:underline; text-underline-offset:.25em; }
+.about-nav a { min-height:44px; display:inline-flex; align-items:center; }

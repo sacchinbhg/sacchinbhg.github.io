@@ -21,7 +21,7 @@ article h2 { margin-top: 0; }
 .links a, .intro a { padding-block: 9px; text-decoration-color: #88765e; }
 .links a:hover, .intro a:hover { text-decoration-color: currentColor; }
 h2 a, h3 a { text-decoration: none; }
-a:hover { color: var(--accent); text-decoration: underline; }
+a:not(.skip-link):hover { color: var(--accent); text-decoration: underline; }
 small, em { font: 400 13px var(--sans); white-space: nowrap; }
 p + small, em { color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 8px; }

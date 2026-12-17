@@ -1,15 +1,14 @@
 import * as THREE from '../vendor/three/three.module.js';
 import {AsciiPass} from '../aquarium/ascii-pass.mjs';
-import {createDeck} from './deck.mjs?v=4';
-import {records} from './records.mjs?v=5';
+import {createDeck} from './deck.mjs?v=5';
+import {records} from './records.mjs?v=6';
 import {printCover} from './covers.mjs?v=4';
 
 const $ = s => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = $('#deck'), canvas = $('#deck-canvas'), now = $('#now'), art = $('#art');
 const crate = $('#crate'), needle = $('#needle'), status = $('#status');
-const preview = $('#preview'), player = $('#player'), previewLink = $('#preview-link');
-const previewTitle = r => r.tracks[r.preview.track - 1][0];
+import {createPlayer} from './player.mjs';
 const seconds = t => { const [m, s] = t.split(':').map(Number); return m * 60 + s; };
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const trackCount = r => r.tracks.length === 1 ? '1 track' : `${r.tracks.length} tracks`;
@@ -23,10 +22,7 @@ const buttons = records.map((r, i) => {
   const li = document.createElement('li'), button = document.createElement('button');
   button.type = 'button';
   button.dataset.id = r.id;
-  if (r.preview) {
-    button.title = `Preview “${previewTitle(r)}” on Deezer`;
-    button.setAttribute('aria-description', button.title);
-  }
+  button.title = 'Select '+r.title;
   button.innerHTML = `<span class="jacket"><canvas aria-hidden="true"></canvas></span>
     <span class="sleeve-title">${r.title}</span><span class="sleeve-artist">${r.artist}</span>
     <span class="sleeve-year">${r.year ?? '—'}</span><span class="sleeve-tracks">${trackCount(r)}</span>
@@ -34,10 +30,10 @@ const buttons = records.map((r, i) => {
   button.addEventListener('pointerenter', () => { hovered = i; });
   button.addEventListener('pointerleave', () => { hovered = -1; });
   button.addEventListener('click', () => {
-    choose(i, true, true);
+    choose(i, true, player.active);
     $('#title').focus({preventScroll: true});
     // A long animated scroll from the bottom of the collection is disorienting.
-    const top = !preview.hidden && preview.getBoundingClientRect().bottom + scrollY > innerHeight
+    const top = now.getBoundingClientRect().bottom + scrollY > innerHeight
       ? now.getBoundingClientRect().top + scrollY : 0;
     window.scrollTo({top, behavior: !still.matches && scrollY < innerHeight ? 'smooth' : 'instant'});
   });
@@ -65,7 +61,7 @@ function fill(r) {
     (r.tracks.length > 1 ? `<li class="total"><span>Total</span><span>${duration(r)}</span></li>` : '');
   $('#track-note').textContent = r.trackNote || '';
   buttons.forEach((b, i) => b.setAttribute('aria-current', String(i === index)));
-  document.title = `${r.title} — Records — Sacchin Sundar`;
+  document.title = `${r.title} — Vinyl — Sacchin Sundar`;
 }
 
 // Frame the entire deck inside the available canvas, independently of title length.
@@ -151,30 +147,18 @@ function schedule() {
   if (!raf && visible.size && !document.hidden && !still.matches) raf = requestAnimationFrame(frame);
 }
 
-// A new selection always removes the previous player, including any pending load.
-// Only a deliberate play action creates an embed. Deezer supplies and limits the clip.
-function setPreview(requested) {
-  const r = records[index];
-  const open = requested && !!r.preview;
-  player.replaceChildren();
-  preview.hidden = !open;
-  needle.hidden = !r.preview;
-  needle.setAttribute('aria-expanded', String(open));
-  needle.querySelector('span').textContent = open ? (deck ? 'Lift the needle' : 'Close preview') : 'Play preview';
-  needle.title = open ? 'Stop preview' : r.preview ? `Preview “${previewTitle(r)}” on Deezer` : '';
-  if (open) {
-    const frame = document.createElement('iframe');
-    frame.title = `Deezer preview of ${previewTitle(r)} by ${r.artist}`;
-    frame.allow = 'autoplay; encrypted-media';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.src = `https://widget.deezer.com/widget/dark/track/${r.preview.deezer}?autoplay=1`;
-    previewLink.href = `https://www.deezer.com/track/${r.preview.deezer}`;
-    previewLink.textContent = `Open “${previewTitle(r)}” on Deezer`;
-    player.append(frame);
+const player = createPlayer({
+  needle,
+  onPlayback(playing, progress) {
+    deck?.setPlaying(playing, progress);
+    if (still.matches) draw(1);
+  },
+  onNext: () => {
+    const next = records.findIndex((r,i) => i > index && r.audio);
+    if (next >= 0) choose(next, true, true);
+    else player.stop();
   }
-  deck?.setPlaying(open);
-  if (still.matches) draw(1);
-}
+});
 
 function choose(i, user, play = false) {
   index = (i + records.length) % records.length;
@@ -188,30 +172,32 @@ function choose(i, user, play = false) {
     now.classList.add('is-in');
   }
   deck?.load(r, user && !still.matches && visible.has(canvas));
-  setPreview(play);
+  player.select(r, play);
   if (fallback) printCover(fallback, r.art, 64);
   paintArt();
 }
 
-needle.addEventListener('click', () => {
-  setPreview(preview.hidden);
-  if (!preview.hidden) preview.scrollIntoView({block: 'nearest'});
-});
-$('#previous').addEventListener('click', () => choose(index - 1, true, !preview.hidden));
-$('#next').addEventListener('click', () => choose(index + 1, true, !preview.hidden));
+$('#previous').addEventListener('click', () => choose(index - 1, true, player.active));
+$('#next').addEventListener('click', () => choose(index + 1, true, player.active));
 document.addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select, [contenteditable]')) return;
-  if (e.key === 'Escape' && !preview.hidden) {
-    setPreview(false);
+  if (e.key === 'Escape' && player.active) {
+    player.stop();
     needle.focus({preventScroll: true});
+    return;
+  }
+  if (!needle.hidden && e.code === 'Space' && !e.target.closest('button,a')) {
+    e.preventDefault();
+    if (!e.repeat) needle.click();
     return;
   }
   const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
   if (!step) return;
   e.preventDefault();
   const focused = buttons.indexOf(e.target);
-  choose((focused < 0 ? index : focused) + step, true);
-  if (focused >= 0) buttons[index].focus();
+  if (focused >= 0) {
+    buttons[(focused + step + buttons.length) % buttons.length].focus();
+  } else choose(index + step, true, player.active);
 });
 
 // Page jumps keep the album's shareable URL intact.
@@ -229,6 +215,6 @@ addEventListener('hashchange', () => {
 });
 document.addEventListener('visibilitychange', () => { last = 0; schedule(); });
 still.addEventListener('change', () => { if (still.matches) draw(1); schedule(); });
-addEventListener('pagehide', () => setPreview(false));
+addEventListener('pagehide', () => player.stop());
 
 choose(index, false);

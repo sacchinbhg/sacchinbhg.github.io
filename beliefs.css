@@ -144,7 +144,7 @@
 .belief h3 span { display: inline-block; color: var(--muted); font-weight: 400; }
 .belief h3 span::before { content: "·"; margin: 0 .55em 0 .3em; }
 .belief-old, .belief-new, .belief-coda { font-family: var(--serif); font-weight: 500; text-wrap: pretty; }
-.belief-old { position: relative; font-size: 25px; line-height: 1.18; color: #cdc7bc; }
+.belief-old { position: relative; font-size: 24px; line-height: 1.26; color: #cdc7bc; }
 .belief-old s { text-decoration-color: var(--pencil); text-decoration-thickness: 1.5px; }
 .belief-old.has-ink s { text-decoration: none; }
 .belief-old svg { position: absolute; height: 10px; fill: var(--pencil); pointer-events: none; }
@@ -205,20 +205,10 @@
   .belief figure { margin: 20px auto 0; width: min(100%, 440px); }
   .belief figcaption { margin-top: 0; }
   .belief-story { margin-top: 12px; font-size: 15px; line-height: 1.62; }
-  /* Keep the landing place in view, even on a short phone screen. */
-  .belief-history { display: contents; }
-  .belief-history button, .belief-history h4 { order: 1; }
-  .belief-history h4 { margin-top: 22px; }
-  .belief-history:has(button:only-of-type) h4 { display: none; }
-  .belief-history button:first-of-type {
-    order: -1;
-    margin: -7px 0 19px;
-    padding: 0 0 13px;
-    border-bottom: 1px solid var(--rule);
-  }
-  .belief:last-of-type .belief-story { display: contents; }
-  .belief:last-of-type .belief-story > p:first-child { margin-top: 12px; }
-  .belief-coda { order: 2; }
+  .belief-history { order: 1; }
+  .belief-history button { min-height: 44px; }
+  .about-socials { row-gap: 0; }
+  .about-socials a { display: inline-flex; align-items: center; min-height: 44px; }
   .belief-next { width: 100%; }
 }
 @media (max-width: 370px) {
@@ -238,3 +228,10 @@
   .belief.waiting .belief-old s { text-decoration: none; }
   .belief.waiting .belief-new { opacity: 0; }
 }
+
+.about-copy p, .belief-story p { text-wrap: pretty; }
+.belief-story a { color: var(--accent); }
+.belief-contact { padding-block: 10px; }
+.belief-contact a { padding-block: 10px; }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: none; } }
+.belief-help { font-size:13px; color:var(--muted); margin-top:10px; }

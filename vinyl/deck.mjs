@@ -136,7 +136,7 @@ export function createDeck() {
   const setArm = a => { arm.rotation.y = -a; };
 
   const REST = Math.PI / 2 + .02, OUTER = armAngleFor(1.84), INNER = armAngleFor(.86);
-  let current = null, armAngle = REST, armLift = .25, spin = 0, playing = false, playhead = 0, total = 1;
+  let current = null, armAngle = REST, armLift = .25, spin = 0, playing = false, playhead = 0;
   const tweens = [];
   const tween = (dur, fn, done) => tweens.push({t: 0, dur, fn, done});
 
@@ -144,7 +144,6 @@ export function createDeck() {
     // Finish an interrupted swap before another arrow press starts the next.
     for (const tw of tweens.splice(0)) { tw.fn(1); tw.done?.(); }
     const next = makeDisc(record);
-    total = record.tracks.reduce((s, [, t]) => s + seconds(t), 0);
     playhead = 0;
     if (!animate || !current) {
       if (current) removeDisc(current);
@@ -162,8 +161,7 @@ export function createDeck() {
       if (tw.t >= 1) { tweens.splice(i, 1); tw.done && tw.done(); }
     }
     const settling = tweens.length > 0;
-    if (playing && !settling) playhead = (playhead + dt) % total;
-    const target = playing && !settling ? OUTER + (INNER - OUTER) * (playhead / total) : REST;
+    const target = playing && !settling ? OUTER + (INNER - OUTER) * (playhead) : REST;
     armAngle += (target - armAngle) * Math.min(1, dt * 3.2);
     const onRecord = Math.abs(target - armAngle) < .01 && playing && !settling;
     armLift += ((onRecord ? 0 : .22) - armLift) * Math.min(1, dt * 4);
@@ -178,8 +176,8 @@ export function createDeck() {
 
   return {
     scene, deck, load, update,
-    setPlaying(v) { playing = v; },
+    setPlaying(v, progress = 0) { playing = v; playhead = progress; },
     get playing() { return playing; },
-    progress: () => playhead / total
+    progress: () => playhead
   };
 }

@@ -1,3 +1,6 @@
 
 # taste-skill working files (Chrome profiles, frame grabs)
 .taste-skill/
+
+# Local audio supplied for Vinyl
+/vinyl/audio/*.mp3

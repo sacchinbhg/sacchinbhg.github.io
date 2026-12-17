@@ -19,13 +19,14 @@
   <link rel="stylesheet" href="research.css">
   <script type="module" src="experiments.mjs"></script>
   <script defer src="research.js"></script>
+  <script defer src="video-recovery.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to papers</a>
   <div class="about-shell">
     <header class="about-nav">
       <a href="index.html">Sacchin Sundar</a>
-      <nav aria-label="Main navigation"><a href="mailto:sacchin@umich.edu">Email</a><a href="vinyl.html">Records</a><a href="about.html">About</a></nav>
+      <nav aria-label="Main navigation"><a href="mailto:sacchin@umich.edu">Email</a><a href="vinyl.html">Vinyl</a><a href="about.html">About</a></nav>
     </header>
     <main id="main">
       <header class="intro">
@@ -35,7 +36,7 @@
         </div>
         <svg viewBox="0 0 560 180" data-plot="survey" aria-hidden="true"></svg>
       </header>
-      <article>
+      <article id="scout-paper">
         <figure>
           <a class="enlarge" href="images/research/scout.png" aria-label="Enlarge SCOUT figure">
             <img src="images/research/scout.png" width="2594" height="1054" alt="SCOUT overview of critic-guided action refinement for a vision-language-action policy">
@@ -55,7 +56,7 @@
           <p class="links"><a href="https://www.danielhou.me/post/research/scout.pdf">Paper (PDF)</a><a href="https://scout-vla.github.io/">Project website</a></p>
         </div>
       </article>
-      <article>
+      <article id="surfslam">
         <figure>
           <video controls muted playsinline loop preload="metadata" width="480" height="270" poster="images/beliefs/stereo.jpg" src="images/beliefs/stereo.mp4" aria-label="Underwater boiler footage alongside its stereo disparity map"></video>
           <details id="compare">

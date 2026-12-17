@@ -123,6 +123,7 @@
     figure.before(side);
     side.append(figure);
     const toggle = button('Play');
+    figure.querySelector("video").addEventListener("film-recovered", () => { playing = true; syncFilm(); });
     toggle.onclick = () => { playing = !playing; syncFilm(); };
     figure.querySelector('figcaption').append(toggle);
     const next = slide.querySelector('.belief-next');
@@ -255,7 +256,7 @@
 
     // Match each word to its new baseline. Long sentences can change their
     // line breaks on the way from the display face to the smaller italic.
-    const carry = before.readable && Math.abs(end.y - before.source.y) < innerHeight * 1.15;
+    const carry = !narrow && before.readable && Math.abs(end.y - before.source.y) < innerHeight * 1.15;
     const flight = document.createElement('div');
     if (carry) {
       const targets = words(destination);
@@ -380,6 +381,10 @@
     filmObserver.observe(slide.querySelector('video'));
     syncFilm();
     if (!initial) {
+      const url = new URL(location.href);
+      url.searchParams.set('belief', slide.dataset.topic.toLowerCase());
+      url.hash = 'beliefs';
+      history.replaceState(history.state, '', url);
       status.textContent = 'Belief ' + (index + 1) + ' of ' + slides.length + '. ' + slide.querySelector('h3').textContent;
       if (moveFocus) stops[index].focus({preventScroll: true});
       const belowFold = slide.querySelector('.belief-new').getBoundingClientRect().bottom > innerHeight;
@@ -423,9 +428,11 @@
     }
     syncFilm();
   });
-  controls.hidden = track.hidden = false;
+  controls.hidden = track.hidden = section.querySelector('.belief-help').hidden = false;
   section.classList.add('is-ready');
-  show(0, false, true);
+  const topic = new URLSearchParams(location.search).get('belief');
+  const requested = slides.findIndex(slide => slide.dataset.topic.toLowerCase() === topic);
+  show(Math.max(0, requested), false, true);
   // Refit after font swaps, zoom or a change of column width, without replaying the edit.
   const refit = () => {
     fitHistory(slides[current]);

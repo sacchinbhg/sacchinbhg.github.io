@@ -32,15 +32,12 @@
 .transport { gap: 8px; margin-left: -12px; }
 .transport button { display: grid; place-items: center; min-height: 44px; }
 .transport button:not(.needle) { min-width: 44px; }
-.needle { min-width: 9.5em; padding-inline: 20px; border: 1px solid var(--accent); border-radius: 99px; color: var(--accent); transition: background .2s, color .2s; }
+.needle { min-width: 7.5em; padding-inline: 20px; border: 1px solid var(--accent); border-radius: 99px; color: var(--accent); transition: background .2s, color .2s; }
 .transport .needle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .transport .needle[hidden] { display: none; }
 .needle svg { width: 12px; height: 12px; fill: currentColor; stroke: none; }
-.needle[aria-expanded="false"] { color: var(--deck); background: var(--accent); }
-.needle[aria-expanded="false"] .stop-mark, .needle[aria-expanded="true"] .play-mark { display: none; }
-.preview { width: min(100%, 440px); margin-top: 20px; scroll-margin-bottom: 12px; }
-.preview iframe { display: block; width: 100%; height: 152px; border: 0; border-radius: 10px; }
-.preview a { display: inline-block; padding-block: 8px; font-size: 13px; color: var(--muted); }
+.needle[data-playing="false"] { color: var(--deck); background: var(--accent); }
+.needle[data-playing="false"] .pause-mark, .needle[data-playing="true"] .play-mark { display: none; }
 .to-notes, .return { width: fit-content; min-height: 44px; gap: 4px; color: var(--muted); text-decoration: none; font-size: 14px; }
 .to-notes svg, .return svg { width: 16px; height: 16px; }
 .flat-art { justify-self: center; width: min(64%, 380px); aspect-ratio: 1; }
@@ -116,9 +113,9 @@
 .records-footer { display: flex; justify-content: space-between; gap: 24px; padding-block: 28px 36px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
 
 @media (hover: hover) and (pointer: fine) {
-  .records a:hover, .views button:hover, .transport button:not(.needle):hover, .crate button:hover .sleeve-title { color: var(--accent); }
+  .records a:not(.skip-link):hover, .views button:hover, .transport button:not(.needle):hover, .crate button:hover .sleeve-title { color: var(--accent); }
   .transport .needle:hover { border-color: var(--ink); color: var(--ink); }
-  .transport .needle[aria-expanded="false"]:hover { background: var(--ink); color: var(--deck); }
+  .transport .needle[data-playing="false"]:hover { background: var(--ink); color: var(--deck); }
   .crate[data-view="sleeves"] button:hover canvas { transform: translateY(-6px) rotate(-2deg); }
   .crate[data-view="sleeves"] button:hover .jacket::before { transform: translateX(min(15%, 22px)); }
 }
@@ -189,3 +186,22 @@
 @media (prefers-reduced-motion: reduce) {
   .records *, .records *::before { animation: none !important; transition: none !important; }
 }
+
+.player { width:min(100%,420px); margin-top:20px; color:var(--muted); font-size:13px; }
+.song-line,.sound { display:flex; align-items:center; gap:14px; }
+#song { color:var(--ink); font-size:15px; }
+#times { margin-left:auto; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.signal { position:relative; margin-top:6px; }
+.signal svg { display:block; width:100%; height:44px; stroke:var(--muted); stroke-width:2.5; }
+.signal::before { content:""; position:absolute; inset:21px 0; background:linear-gradient(to right,var(--accent) var(--elapsed),#635f57 var(--elapsed)); }
+.signal:has(path[d])::before { display:none; }
+.signal:has(path[d])::after { content:""; pointer-events:none; position:absolute; inset:0 0 0 var(--elapsed); background:rgb(9 10 11 / .62); }
+.player input { accent-color:var(--accent); cursor:pointer; margin:0; height:44px; }
+#seek { appearance:none; position:absolute; inset:0; width:100%; background:transparent; z-index:1; }
+#seek:disabled { cursor:default; opacity:0; }
+#seek::-webkit-slider-thumb { appearance:none; background:var(--accent); width:3px; height:40px; }
+#seek::-moz-range-thumb { border:0; background:var(--accent); width:3px; height:40px; }
+#volume { width:100px; }
+.sound a { margin-left:auto; padding-block:12px; }
+.sound button { min-width:50px; min-height:44px; text-align:left; }
+#audio-message { color:var(--accent); }

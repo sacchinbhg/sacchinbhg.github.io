@@ -17,9 +17,10 @@
   <link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="landing.css?v=4">
-  <link rel="stylesheet" href="beliefs.css?v=2">
+  <link rel="stylesheet" href="beliefs.css?v=3">
   <script type="module" src="places.mjs"></script>
-  <script defer src="beliefs.js?v=2"></script>
+  <script defer src="beliefs.js?v=3"></script>
+  <script defer src="video-recovery.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,6 +52,7 @@
             <button type="button" data-step="1" aria-label="Next belief"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M2 10h28m-9-8 9 8-9 8"/></svg></button>
           </div>
         </header>
+        <p class="belief-help" hidden>Use the left and right arrow keys or swipe to change chapters.</p>
         <nav class="beliefs-track" aria-label="Beliefs in order" hidden></nav>
         <p class="sr-only" role="status"></p>
 
@@ -58,48 +60,50 @@
           <div class="belief-thought">
             <h3>Hyundai &amp; Ati Motors <span>2021–2022</span></h3>
             <p class="belief-old"><span class="sr-only">I used to believe </span><s>If a robot can see the world, it can understand it.</s></p>
-            <p class="belief-new">Seeing is only the beginning.</p>
+            <p class="belief-new">Perception alone is insufficient for intelligence.</p>
           </div>
           <figure>
             <video muted loop playsinline preload="none" poster="images/beliefs/factory.webp" src="images/beliefs/factory.mp4" aria-label="A mobile robot scans a factory aisle as it moves between shelves."></video>
             <figcaption><span>A robot finding its way through a factory.</span></figcaption>
           </figure>
           <div class="belief-story">
-            <p>At Hyundai, I taught a model to spot welding defects on car roofs. At Ati Motors, I helped a lost robot figure out where it was in a factory. I was quite convinced that if we could solve perception, much of robotics would follow. It took building a few robots myself to appreciate just how optimistic that was.</p>
-            <button class="belief-next" type="button" data-step="1" hidden>Once a robot knows where it is, what should it do?</button>
+            <p>At Hyundai, I taught a model to spot welding defects on car roofs. By the time I got to Ati Motors, I was fairly convinced that if we could get robots to see properly, the rest would follow.</p>
+            <p>My job at Ati was to help a lost robot figure out where it was in a factory. Say you’re halfway down an aisle and the next aisle looks exactly the same. You could spend all day getting better at detecting shelves. I’d probably walk to the end of the aisle and have a look around.</p>
+            <button class="belief-next" type="button" data-step="1" hidden>How much can we plan for?</button>
           </div>
         </article>
 
         <article class="belief" data-topic="Acting">
           <div class="belief-thought">
             <h3>Dreadnought Robotics &amp; Undergraduate Thesis <span>2022–2024</span></h3>
-            <p class="belief-old"><span class="sr-only">I used to believe </span><s>Given a sufficiently good model of the world, we can engineer the right behavior.</s></p>
-            <p class="belief-new">Perhaps robots can learn some of this themselves.</p>
+            <p class="belief-old"><span class="sr-only">I used to believe </span><s>I can write a rule for every situation the robot will encounter.</s></p>
+            <p class="belief-new">Learning can replace hand-engineered behavior.</p>
           </div>
           <figure>
             <video muted loop playsinline preload="none" poster="images/beliefs/calypso.webp" src="images/beliefs/calypso.mp4" aria-label="Calypso turns slowly, revealing its frame and eight thrusters."></video>
             <figcaption><span><a href="https://github.com/sacchinbhg/calypso-sim">Calypso</a>, our autonomous underwater vehicle.</span></figcaption>
           </figure>
           <div class="belief-story">
-            <p>At first, I thought we could work out what the robot should do in advance. At Dreadnought Robotics, we built an autonomous underwater vehicle and spent an extraordinary amount of time anticipating everything that could go wrong. The ocean, unfortunately, was considerably more creative than we were.</p>
-            <p>I became fascinated by reinforcement learning and wrote my bachelor’s thesis on learning to optimize pose graphs. I was beginning to wonder how much of robotics we really needed to engineer by hand.</p>
-            <button class="belief-next" type="button" data-step="1" hidden>How much could we leave to the data?</button>
+            <p>At Dreadnought Robotics, we built an autonomous underwater vehicle and spent an extraordinary amount of time anticipating everything that could go wrong. The ocean, unfortunately, was considerably more creative than we were.</p>
+            <p>By the time I started my bachelor’s thesis, I wanted to see how much of the engineering I could leave to the robot. I picked pose graph optimization. If a robot drives in a loop and thinks it’s ended up a few metres from where it started, how much of the error should it assign to each leg of the trip? I tried using reinforcement learning to work that out.</p>
+            <button class="belief-next" type="button" data-step="1" hidden>What can the data teach us?</button>
           </div>
         </article>
 
         <article class="belief" data-topic="Learning">
           <div class="belief-thought">
             <h3>University of Michigan <span>2024–2026</span></h3>
-            <p class="belief-old"><span class="sr-only">I used to believe </span><s>Given enough data, we can learn our way out of most engineering problems.</s></p>
-            <p class="belief-new">Knowing something about the world still helps tremendously.</p>
+            <p class="belief-old"><span class="sr-only">I used to believe </span><s>With enough examples, a network will figure out the physics.</s></p>
+            <p class="belief-new">Physical priors make learning more efficient.</p>
           </div>
           <figure>
             <video muted loop playsinline preload="none" poster="images/beliefs/stereo.jpg" src="images/beliefs/stereo.mp4" aria-label="A moving split view of an underwater boiler and the corresponding stereo disparity map."></video>
             <figcaption><span>Underwater stereo reconstruction from our work on <a href="https://umfieldrobotics.github.io/SurfSLAM/">SurfSLAM</a>.</span></figcaption>
           </figure>
           <div class="belief-story">
-            <p>Once I’d seen what a robot could learn, I was quite happy to leave more and more to the data. Then I got to Michigan and found myself back underwater, working on perception again.</p>
-            <p>Understanding how light attenuates and scatters underwater helped us teach stereo networks to see depth where they’d previously failed quite spectacularly. I came away with a much greater appreciation for inductive biases, simulation, and the ideas roboticists had spent decades developing before deep learning came along.</p>
+            <p>Then I got to Michigan and found myself back underwater, working on perception again.</p>
+            <p>To estimate depth from a stereo pair, you have to find the same point in both images. Try doing that when half the shipwreck has faded into blue haze.</p>
+            <p>For <a href="research.html#surfslam">SurfSLAM</a>, we simulated how water absorbs and scatters light, then fine-tuned the stereo network on real underwater images. I’d been quite happy to let a network figure out the physics. It turns out we already knew enough of it to give the network a pretty good head start.</p>
             <button class="belief-next" type="button" data-step="1" hidden>What happens when the robot leaves training behind?</button>
           </div>
         </article>
@@ -107,41 +111,42 @@
         <article class="belief" data-topic="Adapting">
           <div class="belief-thought">
             <h3>Robot Learning &amp; Manipulation <span>2026</span></h3>
-            <p class="belief-old"><span class="sr-only">I used to believe </span><s>A sufficiently capable pretrained policy should generalize to the real world.</s></p>
-            <p class="belief-new">A sufficiently capable policy should know how to get better in it.</p>
+            <p class="belief-old"><span class="sr-only">I used to believe </span><s>A good pretrained policy should get the grasp right.</s></p>
+            <p class="belief-new">Robots should learn from practice.</p>
           </div>
           <figure>
             <video muted loop playsinline preload="none" poster="images/beliefs/adapt.webp" src="images/beliefs/adapt.mp4" aria-label="A robot arm misses a gear, adjusts its grasp, then picks it up and seats it on a shaft."></video>
             <figcaption><span>The second grasp is a little to the left.</span></figcaption>
           </figure>
           <div class="belief-story">
-            <p>Even with the right physics and plenty of training, a robot will sometimes miss a grasp. I’ve watched one very diligently complete the rest of the assembly procedure with absolutely nothing in its hand.</p>
-            <p>There’s something peculiar about machines that can learn from thousands of hours of human experience and yet learn so little from the last ten seconds of their own. That’s what drew me to online policy refinement.</p>
-            <button class="belief-next" type="button" data-step="1" hidden>Does the robot have to try every grasp for real?</button>
+            <p>I’ve watched a robot miss a grasp and then very diligently finish the entire assembly sequence with absolutely nothing in its hand.</p>
+            <p>It still bothers me that a robot can learn from thousands of hours of human experience and so little from the last ten seconds of its own.</p>
+            <p>In <a href="research.html#scout-paper">SCOUT</a>, we left the vision-language-action policy frozen. We took the sequence of actions it proposed, tried variations during training and used a critic to score them. A much smaller model learned which corrections to make.</p>
+            <button class="belief-next" type="button" data-step="1" hidden>Could it practise in a world model?</button>
           </div>
         </article>
 
         <article class="belief" data-topic="Imagining">
           <div class="belief-thought">
             <h3>World Models &amp; Reinforcement Learning <span>Present</span></h3>
-            <p class="belief-old"><span class="sr-only">I used to believe </span><s>Experience is the best teacher.</s></p>
-            <p class="belief-new">Perhaps imagined experience can be just as useful.</p>
+            <p class="belief-old"><span class="sr-only">I used to believe </span><s>The robot has to try every correction for real.</s></p>
+            <p class="belief-new">Experience can be imagined.</p>
           </div>
           <figure>
             <video muted loop playsinline preload="none" poster="images/beliefs/imagine.webp" src="images/beliefs/imagine.mp4" aria-label="Translucent arms rehearse different paths for the same gear. The solid arm follows one path to the shaft."></video>
             <figcaption><span>Several possible futures for one grasp.</span></figcaption>
           </figure>
           <div class="belief-story">
-            <p>The trouble with learning from the next thousand grasps is that physical experience is expensive, slow, and occasionally involves breaking things.</p>
-            <p>I’m interested in whether a robot can learn a model of its surroundings, try out different courses of action in it, and come back to the physical world to test its assumptions. Ideally, every interaction should make both its understanding of the world and its ability to act in it a little better.</p>
-            <button class="belief-next" type="button" data-step="1" hidden>What would a year of that look like?</button>
+            <p>I’d happily let a robot try a thousand different grasps. I’d be less keen on putting the gear back in place a thousand times.</p>
+            <p>That’s part of the appeal of a world model. The robot could try those grasps in its own model of the scene. Where I get nervous is the instant a finger touches the gear. Get the contact point slightly wrong and the grasp that worked beautifully in the model sends the gear skidding across the table.</p>
+            <button class="belief-next" type="button" data-step="1" hidden>What would a year of learning look like?</button>
           </div>
         </article>
 
         <article class="belief" data-topic="Today">
           <div class="belief-thought">
             <h3>What I believe today</h3>
-            <p class="belief-new">The most interesting robots will be the ones that continue to learn after we finish building them.</p>
+            <p class="belief-new">Intelligence should evolve with experience.</p>
           </div>
           <figure>
             <video muted loop playsinline preload="none" poster="images/beliefs/circus.webp" src="images/beliefs/circus.mp4" aria-label="A top-hatted humanoid in a red tailcoat pedals a unicycle back and forth, juggling five colorful balls under the circus lights."></video>
@@ -149,12 +154,14 @@
           </figure>
           <div class="belief-story">
             <p>Suppose I send two identical humanoids away for a year, one to a factory and the other to a circus. I’d be rather disappointed if they came back knowing the same things. I’d be delighted if one of them rode back in like this.</p>
+            <p>Then I’d swap their jobs. I’m curious whether a year of juggling would help with assembly. I’m even more curious whether, after a year in the factory, the robot could still juggle.</p>
             <p class="belief-coda"><em>I reserve the right to strike this one out too.</em></p>
+            <p class="belief-contact"><a href="mailto:sacchin@umich.edu">Tell me what changed your mind</a></p>
           </div>
         </article>
       </section>
     </main>
-    <footer class="about-footer"><span><a href="vinyl.html">Records</a></span><a href="sangam.html">Sangam poetry &amp; art</a></footer>
+    <footer class="about-footer"><span><a href="vinyl.html">Vinyl</a></span><a href="sangam.html">Sangam poetry &amp; art</a></footer>
   </div>
 </body>
 </html>

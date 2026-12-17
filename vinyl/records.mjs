@@ -1,10 +1,11 @@
 // The crate. Add a record by appending an entry: facts come from the album's
 // liner credits and public reporting; `art` names a cover drawing in covers.mjs.
-// Previews reference the one-based track number here and Deezer’s public track ID.
+// One featured song per album. Track numbers start at 1.
 export const records = [
   {
     id: 'parachutes',
-    preview: {track: 5, deezer: 3128096},
+    audio: true,
+    featured: 5,
     title: 'Parachutes',
     artist: 'Coldplay',
     year: 2000,
@@ -27,7 +28,8 @@ export const records = [
   },
   {
     id: 'another-one',
-    preview: {track: 3, deezer: 4157670802},
+    audio: true,
+    featured: 3,
     title: 'Another One',
     artist: 'Mac DeMarco',
     year: 2015,
@@ -50,7 +52,8 @@ export const records = [
   },
   {
     id: 'midnight-cruisin',
-    preview: {track: 4, deezer: 1262562852},
+    audio: true,
+    featured: 4,
     title: 'Midnight Cruisin’',
     artist: 'Kingo Hamada',
     year: 1982,
@@ -73,7 +76,8 @@ export const records = [
   },
   {
     id: 'jubilee',
-    preview: {track: 2, deezer: 1257797152},
+    audio: true,
+    featured: 2,
     title: 'Jubilee',
     artist: 'Japanese Breakfast',
     year: 2021,
@@ -96,7 +100,8 @@ export const records = [
   },
   {
     id: 'piss-in-the-wind',
-    preview: {track: 1, deezer: 3838543431},
+    audio: true,
+    featured: 1,
     title: 'Piss in the Wind',
     artist: 'Joji',
     year: 2026,
@@ -121,7 +126,7 @@ export const records = [
   },
   {
     id: 'son-of-spergy',
-    preview: {track: 6, deezer: 3612800442},
+    featured: 6,
     title: 'Son of Spergy',
     artist: 'Daniel Caesar',
     year: 2025,
@@ -144,7 +149,7 @@ export const records = [
   },
   {
     id: 'miss-dong',
-    preview: {track: 4, deezer: 135564184},
+    featured: 4,
     title: 'Miss Dong',
     artist: 'Song Dongye',
     edition: 'Greatest Hits',
@@ -170,7 +175,7 @@ export const records = [
   {
     // https://pitchfork.com/features/interview/9595-true-myth-a-conversation-with-sufjan-stevens/
     id: 'carrie-and-lowell',
-    preview: {track: 2, deezer: 96861532},
+    featured: 2,
     title: 'Carrie & Lowell',
     artist: 'Sufjan Stevens',
     year: 2015,
@@ -196,7 +201,7 @@ export const records = [
     // https://botanicalhouse.bandcamp.com/album/for-lovers-2004
     // https://kumomi.org/2020/04/26/lamp-koibito-e-interviews-liner-notes-2004/
     id: 'for-lovers',
-    preview: {track: 3, deezer: 797359162},
+    featured: 3,
     title: 'For Lovers',
     artist: 'Lamp',
     year: 2004,
@@ -221,7 +226,7 @@ export const records = [
     // https://www.fishmans.jp/discography/detail.php?genre=disc&id=10
     // https://musicbrainz.org/release/1fc167e1-7c11-438f-a9c1-9dcb5c4bd72e
     id: 'long-season',
-    preview: {track: 1, deezer: 536689782},
+    featured: 1,
     title: 'Long Season',
     artist: 'Fishmans',
     year: 1996,
@@ -243,7 +248,7 @@ export const records = [
   {
     // https://radiohead.bandcamp.com/album/in-rainbows
     id: 'in-rainbows',
-    preview: {track: 4, deezer: 138546809},
+    featured: 4,
     title: 'In Rainbows',
     artist: 'Radiohead',
     year: 2007,
@@ -267,7 +272,7 @@ export const records = [
   {
     // https://cocteautwins.com/heaven-or-las-vegas.html
     id: 'heaven-or-las-vegas',
-    preview: {track: 5, deezer: 942505},
+    featured: 5,
     title: 'Heaven or Las Vegas',
     artist: 'Cocteau Twins',
     year: 1990,
@@ -292,7 +297,7 @@ export const records = [
   {
     // https://en.wikipedia.org/wiki/Grace_(Jeff_Buckley_album)
     id: 'grace',
-    preview: {track: 7, deezer: 108733466},
+    featured: 7,
     title: 'Grace',
     artist: 'Jeff Buckley',
     year: 1994,
@@ -317,7 +322,7 @@ export const records = [
   {
     // https://www.theguardian.com/culture/2016/may/31/how-we-made-moon-safari-air-jean-benoit-dunckel-nicolas-godin-interview
     id: 'moon-safari',
-    preview: {track: 1, deezer: 41296681},
+    featured: 1,
     title: 'Moon Safari',
     artist: 'Air',
     year: 1998,
