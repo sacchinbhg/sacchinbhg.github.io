@@ -43,15 +43,26 @@ video { background: #050b0e; }
 .enlarge { display: block; cursor: zoom-in; }
 .enlarge img, dialog img { background: white; padding: 2%; }
 .enlarge:hover { outline: 2px solid var(--accent); outline-offset: 4px; }
-dialog { width: min(94vw, 1550px); padding: 0; border: none; background: transparent; color: var(--ink); }
-dialog::backdrop { background: rgb(8 10 9 / 94%); }
-dialog form { text-align: right; }
-dialog button { padding: 10px; }
-dialog button:focus-visible { outline-offset: -3px; }
-dialog img { max-height: 80dvh; object-fit: contain; }
+dialog { width: min(94vw, 1550px); max-width: 100vw; max-height: 100dvh; padding: 0; border: none; background: transparent; color: var(--ink); }
+dialog::backdrop { background: rgb(8 10 9 / 95%); }
+dialog form { display: flex; align-items: center; gap: 4px; }
+dialog button { padding: 4px 10px; min-width: 44px; min-height: 44px; }
+dialog button:last-child { margin-left: auto; }
+dialog button:disabled { opacity: .45; cursor: default; }
+dialog button:focus-visible, .figure-view:focus-visible { outline-offset: -3px; }
+dialog output { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.figure-view {
+  height: min(76dvh, calc(100dvh - 150px));
+  overflow: hidden; touch-action: none; user-select: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.figure-view img { flex: none; width: auto; height: auto; max-width: 100%; max-height: 100%; padding: 0; }
+.figure-view.can-pan { cursor: grab; }
+.figure-view.can-pan:active { cursor: grabbing; }
+#figure-help { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+dialog > a { font-size: 14px; padding-block: 8px; color: var(--accent); display: inline-block; }
 html:has(dialog[open]) { overflow: hidden; }
 img.sonar { padding: 0; background: transparent; }
-dialog form a { float: left; font-size: 14px; padding-block: 12px; color: var(--accent); }
 details { margin-top: 10px; font-size: 14px; }
 summary { color: var(--accent); cursor: pointer; padding-block: 10px; }
 summary:hover { text-decoration: underline; }
@@ -70,7 +81,6 @@ details canvas[hidden] { display: none; }
 .wipe input::-moz-range-thumb { width: 4px; height: 100%; background: white; }
 .collection { margin-top: 24px; display: grid; grid-template-columns: repeat(6,1fr); gap: 10px; }
 .collection img, dialog img[src*="siren_art"] { padding: 0; background: transparent; }
-dialog img[src*="siren_art"] { max-width: 75vh; margin: auto; }
 .about-footer { flex-wrap: wrap; }
 @media(max-width:760px) {
   .collection { grid-template-columns: repeat(3,1fr); }

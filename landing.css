@@ -90,11 +90,15 @@ img { display: block; max-width: 100%; }
 }
 
 /* About: the places I’ve lived. Without script or with reduced motion the sentence reads plainly. */
-.place-cycle { display: none; }
+.place-current, .places.is-cycling .place-history { display: flex; align-items: baseline; gap: .45em; }
+.place-current { margin-bottom: .5em; }
+.place-current .place__mark { align-self: center; }
+.place-current .place__mark path { stroke-dashoffset: 0; }
+.place-history { display: none; }
 .places.is-cycling .places__static { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.places.is-cycling .place-cycle { display: inline-grid; vertical-align: bottom; }
-.place { grid-area: 1 / 1; display: inline-flex; align-items: flex-end; gap: .45em; white-space: nowrap; opacity: 0; transform: translateY(.35em); transition: opacity .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1); }
-.place.is-on { opacity: 1; transform: none; }
+.place-cycle { display: inline-grid; }
+.place { grid-area: 1 / 1; display: inline-flex; align-items: flex-end; gap: .45em; white-space: nowrap; opacity: 0; transform: translateY(.35em); transition: opacity .16s, transform .16s; }
+.place.is-on { opacity: 1; transform: none; transition-duration: .32s; transition-delay: .16s; }
 .place__name { font: 500 1.5em/1 var(--serif); letter-spacing: -.01em; color: var(--ink); }
 .place__mark { width: 2.1em; height: 2.1em; margin-bottom: -.15em; overflow: visible; }
 .place__mark path { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
@@ -102,11 +106,6 @@ img { display: block; max-width: 100%; }
 .place.is-off .place__mark path { stroke-dashoffset: 0; }
 .place__native { font: 400 .8em/1.4 'Noto Serif Tamil', var(--serif); color: var(--muted); padding-bottom: .1em; }
 @keyframes place-draw { to { stroke-dashoffset: 0; } }
-.places.is-cycling .lead-cycle { display: inline-grid; vertical-align: bottom; margin-right: .35em; }
-.lead-cycle { display: none; }
-.lead { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transition: opacity .45s cubic-bezier(.22,1,.36,1); }
-.lead.is-on { opacity: 1; }
-
 @media (max-width: 420px) {
   .about-nav, .about-nav nav { gap: 12px; flex-wrap: wrap; }
 }

@@ -16,9 +16,9 @@
   <link rel="icon" href="images/favicon/sacchin.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="landing.css">
-  <link rel="stylesheet" href="research.css">
+  <link rel="stylesheet" href="research.css?v=2">
   <script type="module" src="experiments.mjs"></script>
-  <script defer src="research.js"></script>
+  <script defer src="research.js?v=2"></script>
   <script defer src="video-recovery.js"></script>
 </head>
 <body>
@@ -118,8 +118,16 @@
     <footer class="about-footer"><a href="index.html">Home</a><a href="sangam.html">Sangam poetry &amp; art</a><a href="about.html#beliefs">My Beliefs</a></footer>
   </div>
   <dialog aria-label="Enlarged research figure">
-    <form method="dialog"><a href="images/research/bath.png" hidden>View Figure 1 from the paper</a><button autofocus>Close</button></form>
-    <div></div>
+    <form method="dialog">
+      <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+      <button type="button" data-zoom="fit" aria-label="Fit image">Fit</button>
+      <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+      <output aria-label="Zoom level"></output>
+      <button autofocus>Close</button>
+    </form>
+    <div class="figure-view" tabindex="0" role="group" aria-label="Figure" aria-describedby="figure-help"></div>
+    <p id="figure-help">Drag or use arrow keys to pan. Pinch or use + and − to zoom.</p>
+    <a href="images/research/bath.png" hidden>View Figure 1 from the paper</a>
   </dialog>
 </body>
 </html>
