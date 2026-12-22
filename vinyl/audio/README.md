@@ -16,3 +16,5 @@ The turntable uses the filenames below. Albums with `audio: true` in `../records
 - `heaven-or-las-vegas.mp3` — Cocteau Twins, Heaven or Las Vegas
 - `grace.mp3` — Jeff Buckley, Lover, You Should’ve Come Over
 - `moon-safari.mp3` — Air, La Femme d’argent
+
+The player starts with a short excerpt when `highlightSeconds` is present. The Full song button switches to the original file. Run `sh vinyl/audio/make-highlights.sh` with FFmpeg installed to rebuild the excerpts. Keep the duration in that script and the record entry in sync. The Cocteau Twins recording is the shorter video edit.

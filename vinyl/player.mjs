@@ -2,6 +2,7 @@
 export function createPlayer({needle, onPlayback, onNext}) {
   const get = id => document.getElementById(id);
   const audio = new Audio();
+  const mode = get('track-mode');
   const seek = get('seek'), volume = get('volume'), mute = get('mute');
   const message = get('audio-message'), wave = document.querySelector('.signal path');
   const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
@@ -50,7 +51,7 @@ export function createPlayer({needle, onPlayback, onNext}) {
     if (audio.readyState) audio.currentTime = 0;
     state('Play');
   }
-  function select(record, start) {
+  function select(record, start, highlight = Boolean(record.highlightSeconds)) {
     request?.abort();
     audio.pause();
     audio.removeAttribute('src');
@@ -63,7 +64,13 @@ export function createPlayer({needle, onPlayback, onNext}) {
       onPlayback(false, 0);
       return;
     }
-    source = new URL('./audio/' + record.id + '.mp3', import.meta.url).href;
+    const folder = highlight ? './audio/highlights/' : './audio/';
+    source = new URL(folder + record.id + '.mp3', import.meta.url).href;
+    if (highlight) length = clock(record.highlightSeconds);
+    mode.hidden = !record.highlightSeconds;
+    mode.textContent = highlight ? 'Full song' : 'Snippet';
+    mode.onclick = () => select(record, !audio.paused && !audio.ended, !highlight);
+    seek.setAttribute('aria-label', highlight ? 'Seek in snippet' : 'Seek in track');
     get('song').textContent = song;
     wave.removeAttribute('d');
     message.textContent = '';

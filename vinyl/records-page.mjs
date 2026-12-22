@@ -1,14 +1,14 @@
 import * as THREE from '../vendor/three/three.module.js';
 import {AsciiPass} from '../aquarium/ascii-pass.mjs';
 import {createDeck} from './deck.mjs?v=5';
-import {records} from './records.mjs?v=6';
+import {records} from './records.mjs?v=7';
 import {printCover} from './covers.mjs?v=4';
 
 const $ = s => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const stage = $('#deck'), canvas = $('#deck-canvas'), now = $('#now'), art = $('#art');
 const crate = $('#crate'), needle = $('#needle'), status = $('#status');
-import {createPlayer} from './player.mjs';
+import {createPlayer} from './player.mjs?v=7';
 const seconds = t => { const [m, s] = t.split(':').map(Number); return m * 60 + s; };
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const trackCount = r => r.tracks.length === 1 ? '1 track' : `${r.tracks.length} tracks`;

@@ -5,6 +5,7 @@ export const records = [
   {
     id: 'parachutes',
     audio: true,
+    highlightSeconds: 34,
     featured: 5,
     title: 'Parachutes',
     artist: 'Coldplay',
@@ -29,6 +30,7 @@ export const records = [
   {
     id: 'another-one',
     audio: true,
+    highlightSeconds: 26,
     featured: 3,
     title: 'Another One',
     artist: 'Mac DeMarco',
@@ -53,6 +55,7 @@ export const records = [
   {
     id: 'midnight-cruisin',
     audio: true,
+    highlightSeconds: 31,
     featured: 4,
     title: 'Midnight Cruisin’',
     artist: 'Kingo Hamada',
@@ -77,6 +80,7 @@ export const records = [
   {
     id: 'jubilee',
     audio: true,
+    highlightSeconds: 27,
     featured: 2,
     title: 'Jubilee',
     artist: 'Japanese Breakfast',
@@ -101,6 +105,7 @@ export const records = [
   {
     id: 'piss-in-the-wind',
     audio: true,
+    highlightSeconds: 31,
     featured: 1,
     title: 'Piss in the Wind',
     artist: 'Joji',
@@ -126,6 +131,8 @@ export const records = [
   },
   {
     id: 'son-of-spergy',
+    audio: true,
+    highlightSeconds: 32,
     featured: 6,
     title: 'Son of Spergy',
     artist: 'Daniel Caesar',
@@ -149,6 +156,8 @@ export const records = [
   },
   {
     id: 'miss-dong',
+    audio: true,
+    highlightSeconds: 34,
     featured: 4,
     title: 'Miss Dong',
     artist: 'Song Dongye',
@@ -175,6 +184,8 @@ export const records = [
   {
     // https://pitchfork.com/features/interview/9595-true-myth-a-conversation-with-sufjan-stevens/
     id: 'carrie-and-lowell',
+    audio: true,
+    highlightSeconds: 32,
     featured: 2,
     title: 'Carrie & Lowell',
     artist: 'Sufjan Stevens',
@@ -201,6 +212,8 @@ export const records = [
     // https://botanicalhouse.bandcamp.com/album/for-lovers-2004
     // https://kumomi.org/2020/04/26/lamp-koibito-e-interviews-liner-notes-2004/
     id: 'for-lovers',
+    audio: true,
+    highlightSeconds: 30,
     featured: 3,
     title: 'For Lovers',
     artist: 'Lamp',
@@ -226,6 +239,8 @@ export const records = [
     // https://www.fishmans.jp/discography/detail.php?genre=disc&id=10
     // https://musicbrainz.org/release/1fc167e1-7c11-438f-a9c1-9dcb5c4bd72e
     id: 'long-season',
+    audio: true,
+    highlightSeconds: 36,
     featured: 1,
     title: 'Long Season',
     artist: 'Fishmans',
@@ -248,6 +263,8 @@ export const records = [
   {
     // https://radiohead.bandcamp.com/album/in-rainbows
     id: 'in-rainbows',
+    audio: true,
+    highlightSeconds: 35,
     featured: 4,
     title: 'In Rainbows',
     artist: 'Radiohead',
@@ -272,6 +289,8 @@ export const records = [
   {
     // https://cocteautwins.com/heaven-or-las-vegas.html
     id: 'heaven-or-las-vegas',
+    audio: true,
+    highlightSeconds: 32,
     featured: 5,
     title: 'Heaven or Las Vegas',
     artist: 'Cocteau Twins',
@@ -297,6 +316,8 @@ export const records = [
   {
     // https://en.wikipedia.org/wiki/Grace_(Jeff_Buckley_album)
     id: 'grace',
+    audio: true,
+    highlightSeconds: 36,
     featured: 7,
     title: 'Grace',
     artist: 'Jeff Buckley',
@@ -322,6 +343,8 @@ export const records = [
   {
     // https://www.theguardian.com/culture/2016/may/31/how-we-made-moon-safari-air-jean-benoit-dunckel-nicolas-godin-interview
     id: 'moon-safari',
+    audio: true,
+    highlightSeconds: 36,
     featured: 1,
     title: 'Moon Safari',
     artist: 'Air',
